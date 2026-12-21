@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://big4playlive.bergamo.it/">
+<title>Big4Play.live Bergamo · Sala Better Lottomatica · Via Borgo Palazzo 193</title>
+<meta name="description" content="Big4Play.live Bergamo, sala Better del Gruppo Lottomatica in Via Borgo Palazzo 193. Orari, giochi disponibili, servizi e foto della sala. Gioco riservato ai maggiori di 18 anni.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<style>
+/* ============ CONFIG COLORI ============ */
+:root{
+  /* palette sala: rosso, nero, bianco */
+  --bg:#050505;
+  --bg2:#0e0b0b;
+  --green:#e3001b;      /* rosso principale */
+  --green2:#ff2d3f;     /* rosso acceso/neon */
+  --violet:#8c0012;     /* rosso scuro */
+  --violet2:#ffffff;
+  --gold:#ffffff;
+  --cyan:#ffffff;
+  --text:#f5f5f5;
+  --muted:#a8a8a8;
+  --glass:rgba(255,255,255,.05);
+  --line:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Rajdhani,system-ui,sans-serif;font-size:18px;line-height:1.5;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.orb{font-family:Orbitron,sans-serif;letter-spacing:.06em}
+
+/* ============ LOADER ============ */
+#loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .8s,visibility .8s}
+#loader.gone{opacity:0;visibility:hidden}
+.chip-load{width:110px;height:110px;border-radius:50%;
+  background:repeating-conic-gradient(#e3001b 0 22.5deg,#fff 22.5deg 45deg);
+  position:relative;animation:spin3d 1.6s cubic-bezier(.6,.1,.4,.9) infinite;box-shadow:0 0 60px var(--green)}
+.chip-load::after{content:"B4P";position:absolute;inset:16px;border-radius:50%;background:#0a0a0a;display:grid;place-items:center;font:900 22px Orbitron;color:var(--green2);border:3px dashed rgba(255,255,255,.4)}
+@keyframes spin3d{0%{transform:perspective(500px) rotateY(0)}100%{transform:perspective(500px) rotateY(360deg)}}
+.load-txt{margin-top:28px;font:700 13px Orbitron;letter-spacing:.4em;color:var(--muted);text-align:center}
+
+/* ============ NAV ============ */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px 4vw;transition:background .4s,backdrop-filter .4s,padding .4s}
+nav.scrolled{background:rgba(5,5,5,.72);backdrop-filter:blur(14px);padding:8px 4vw;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:16px}
+.brand img.b4p{height:42px;filter:drop-shadow(0 0 12px rgba(227,0,27,.45))}
+.brand .sep{width:1px;height:28px;background:var(--line)}
+.better-badge{display:flex;align-items:center;gap:8px;font:700 12px Orbitron;color:var(--green2)}
+.better-badge img{height:50px;width:auto;filter:drop-shadow(0 0 10px rgba(120,200,40,.35))}
+nav ul{display:flex;gap:32px;list-style:none}
+nav ul a{font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:19.5px;color:#f0f0f0;text-shadow:0 0 14px rgba(227,0,27,.35);position:relative;transition:color .3s}
+nav ul a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:linear-gradient(90deg,var(--green),var(--cyan));transition:width .3s}
+nav ul a:hover{color:#ff2d3f}
+nav ul a{white-space:nowrap}.brand{flex-shrink:0}.brand img{flex-shrink:0;width:auto}.open-pill{white-space:nowrap;flex-shrink:0}
+@media (min-width:981px) and (max-width:1280px){nav ul{gap:18px}nav ul a{font-size:16px;letter-spacing:.05em}.open-pill{padding:7px 12px;font-size:13px}}nav ul a:hover::after{width:100%}
+@media (min-width:981px) and (max-width:1100px){nav ul{gap:13px}nav ul a{font-size:15.5px;letter-spacing:.03em}}
+.open-pill{display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:40px;border:1px solid var(--line);background:var(--glass);font-weight:700;font-size:14px}
+.dot{width:9px;height:9px;border-radius:50%;background:#555;box-shadow:none}
+.dot.on{background:var(--green2);box-shadow:0 0 12px var(--green2);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.burger{display:none;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+
+/* ============ HERO 3D ============ */
+#hero{position:relative;height:100vh;min-height:640px;overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-ui{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 6vw;pointer-events:none}
+.hero-ui > *{pointer-events:auto}
+.kicker{display:inline-flex;align-items:center;gap:10px;font:700 13px Orbitron;letter-spacing:.3em;color:var(--green2);margin-bottom:18px}
+.kicker::before{content:"";width:40px;height:2px;background:var(--green2);box-shadow:0 0 10px var(--green2)}
+h1{font-family:Orbitron;font-weight:900;font-size:clamp(42px,8vw,118px);line-height:.95;text-transform:uppercase}
+h1 .l1{display:block;background:linear-gradient(90deg,#fff 0%,#fff 50%,#e3001b 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px rgba(227,0,27,.45))}
+h1 .hero-mark{display:block;position:relative;width:min(780px,86vw);aspect-ratio:1600/305;perspective:900px}
+h1 .hero-chip{position:absolute;left:0;top:0;width:21.875%;animation:chipSpin 6s cubic-bezier(.65,0,.35,1) infinite;transform-style:preserve-3d}
+h1 .hero-chip img{width:100%;display:block;filter:drop-shadow(0 0 24px rgba(227,0,27,.7))}
+@keyframes chipSpin{0%,35%{transform:rotateY(0)}65%,100%{transform:rotateY(360deg)}}
+h1 .hero-logo{position:absolute;left:24.125%;top:26.56%;display:block;width:75.875%;height:auto;filter:drop-shadow(0 0 28px rgba(227,0,27,.55)) drop-shadow(0 0 2px rgba(255,255,255,.4));animation:logoPulse 4s ease-in-out infinite}
+@keyframes logoPulse{50%{filter:drop-shadow(0 0 44px rgba(227,0,27,.85)) drop-shadow(0 0 2px rgba(255,255,255,.6))}}
+h1 .l2{display:block;font-size:.62em;letter-spacing:.55em;color:var(--green2);text-shadow:0 0 24px rgba(255,45,63,.6);margin-top:10px}
+.glitch{position:relative}
+.glitch::before,.glitch::after{content:attr(data-t);position:absolute;inset:0;background:inherit;-webkit-background-clip:text;background-clip:text}
+.glitch::before{color:var(--cyan);mix-blend-mode:screen;animation:gl1 4s infinite steps(1)}
+.glitch::after{color:#ff2d3f;mix-blend-mode:screen;animation:gl2 4s infinite steps(1)}
+@keyframes gl1{0%,92%,100%{clip-path:inset(100% 0 0 0);transform:none}93%{clip-path:inset(10% 0 60% 0);transform:translate(-6px,0)}95%{clip-path:inset(50% 0 20% 0);transform:translate(5px,0)}}
+@keyframes gl2{0%,90%,100%{clip-path:inset(100% 0 0 0);transform:none}91%{clip-path:inset(70% 0 5% 0);transform:translate(6px,0)}96%{clip-path:inset(20% 0 55% 0);transform:translate(-4px,0)}}
+.hero-sub{max-width:560px;margin-top:26px;font-size:21px;color:#c9cbe6}
+.hero-cta{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:16px 30px;font:700 14px Orbitron;letter-spacing:.14em;text-transform:uppercase;border-radius:4px;overflow:hidden;transition:transform .25s, box-shadow .25s;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.btn-main{background:linear-gradient(135deg,#e3001b,#ff2d3f);color:#fff;box-shadow:0 0 30px rgba(227,0,27,.45)}
+.btn-ghost{border:1px solid var(--violet2);color:#fff;background:rgba(227,0,27,.12)}
+.btn::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover{transform:translateY(-3px)}.btn:hover::after{left:140%}
+.hero-stats{position:absolute;z-index:2;right:6vw;bottom:9vh;display:flex;gap:16px}
+.stat{padding:16px 20px;border:1px solid var(--line);background:rgba(12,8,8,.55);backdrop-filter:blur(10px);border-radius:14px;min-width:130px}
+.stat b{display:block;font:900 30px Orbitron;color:var(--gold);text-shadow:0 0 18px rgba(255,255,255,.5)}
+.stat span{font-size:15px;font-weight:700;color:#e6e6e6;text-transform:uppercase;letter-spacing:.12em}
+.scroll-hint{position:absolute;z-index:2;left:50%;bottom:26px;transform:translateX(-50%);width:26px;height:42px;border:2px solid rgba(255,255,255,.35);border-radius:14px}
+.scroll-hint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;border-radius:2px;background:var(--green2);transform:translateX(-50%);animation:sh 1.6s infinite}
+@keyframes sh{70%{transform:translate(-50%,14px);opacity:0}100%{opacity:0}}
+
+/* ============ TICKER ============ */
+.ticker{position:relative;z-index:3;background:linear-gradient(90deg,var(--violet),#000 40%,var(--green) 100%);overflow:hidden;white-space:nowrap;border-block:1px solid rgba(255,255,255,.2);transform:skewY(-1.5deg);margin-top:-30px}
+.ticker-track{display:inline-flex;gap:60px;padding:14px 0;animation:tick 40s linear infinite;font:700 15px Orbitron;letter-spacing:.1em;text-transform:uppercase}
+.ticker-track span::before{content:"◆";margin-right:18px;color:var(--gold)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ============ SEZIONI ============ */
+section{position:relative;padding:130px 6vw}
+.sec-head{max-width:760px;margin-bottom:60px}
+.sec-head .kicker{margin-bottom:14px}
+h2{font:900 clamp(32px,4.5vw,60px)/1.05 Orbitron;text-transform:uppercase}
+h2 em{font-style:normal;color:var(--green2);text-shadow:0 0 22px rgba(255,45,63,.5)}
+.sec-head p{margin-top:18px;color:var(--muted);font-size:20px}
+.grid-bg{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(227,0,27,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(227,0,27,.08) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+.reveal{opacity:0;transform:translateY(60px) rotateX(12deg);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* Giochi: card 3D */
+.games{display:grid;max-width:1180px;grid-template-columns:repeat(3,1fr);gap:26px;perspective:1200px}
+.gcard{position:relative;height:232px;border-radius:18px;padding:22px 24px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.01));border:1px solid var(--line);transform-style:preserve-3d;transition:transform .15s ease-out, box-shadow .4s;overflow:hidden;cursor:pointer}
+.gcard::before{content:"";position:absolute;inset:-2px;border-radius:22px;padding:2px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,var(--c1) 80%,var(--c2) 90%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rot 4s linear infinite;opacity:.0;transition:opacity .4s}
+.gcard:hover::before{opacity:1}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes rot{to{--a:360deg}}
+.gcard:hover{box-shadow:0 30px 80px -20px var(--c1)}
+.gcard .ico{font-size:44px;transform:translateZ(70px);filter:drop-shadow(0 0 22px var(--c1));display:inline-block}
+.gcard h3{font:900 17px Orbitron;text-transform:uppercase;margin-top:14px;transform:translateZ(50px)}
+.gcard p{color:var(--muted);margin-top:6px;font-size:15.5px;line-height:1.4;transform:translateZ(35px)}
+.gcard .tag{position:absolute;top:22px;right:22px;font:700 11px Orbitron;letter-spacing:.15em;padding:5px 10px;border-radius:30px;background:var(--c1);color:#000;transform:translateZ(60px)}
+.gcard .glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.18),transparent 45%)}
+.gcard .num{position:absolute;right:-6px;bottom:-22px;font:900 100px Orbitron;color:rgba(255,255,255,.03);transform:translateZ(10px)}
+
+/* Live / match del giorno */
+#live{background:radial-gradient(ellipse at 20% 0%,rgba(227,0,27,.12),transparent 50%),radial-gradient(ellipse at 90% 100%,rgba(227,0,27,.18),transparent 50%),var(--bg2)}
+.match{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:30px;max-width:1000px;margin:0 auto;padding:50px;border-radius:28px;border:1px solid var(--line);background:rgba(255,255,255,.03);backdrop-filter:blur(8px);position:relative;overflow:hidden}
+.match::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.06) 50%,transparent 60%);animation:sweep 5s infinite}
+@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.team{text-align:center}
+.team .crest{width:110px;height:110px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;font:900 32px Orbitron;background:radial-gradient(circle at 30% 30%,#3a0b10,#0b0606);border:2px solid var(--line);box-shadow:0 0 40px rgba(227,0,27,.35);animation:float 4s ease-in-out infinite}
+.team .crest img{width:72%;height:72%;object-fit:contain;filter:drop-shadow(0 4px 14px rgba(0,0,0,.6))}
+.team .crest{width:130px;height:130px;background:radial-gradient(circle at 30% 30%,#2a2a2a,#0b0b0b)}
+.team:last-child .crest{animation-delay:-2s;box-shadow:0 0 40px rgba(227,0,27,.35)}
+@keyframes float{50%{transform:translateY(-12px)}}
+.team h4{font:700 22px Orbitron}
+.vs{text-align:center}
+.vs .big{font:900 54px Orbitron;color:var(--gold);text-shadow:0 0 30px rgba(255,255,255,.6)}
+.countdown{display:flex;gap:12px;justify-content:center;margin-top:14px}
+.countdown div{min-width:66px;padding:10px 6px;border-radius:10px;background:#000;border:1px solid var(--line)}
+.countdown b{display:block;font:900 28px Orbitron;color:var(--green2)}
+.countdown small{font-size:11px;color:var(--muted);letter-spacing:.2em}
+.match-note{text-align:center;margin-top:22px;color:var(--muted);font-size:16px}
+.screens{display:flex;gap:18px;justify-content:center;margin-top:50px;flex-wrap:wrap}
+.screen{width:232px;height:131px;border-radius:12px;border:3px solid #1c1c1c;background:#000;position:relative;overflow:hidden;box-shadow:0 0 0 1px #333,0 18px 40px -12px rgba(227,0,27,.55);transition:transform .35s,box-shadow .35s}
+.screen:hover{transform:translateY(-6px) scale(1.04);box-shadow:0 0 0 1px #ff2d3f,0 24px 60px -10px rgba(227,0,27,.85)}
+.scr-in,.scr-in svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px),linear-gradient(135deg,rgba(255,255,255,.14),transparent 40%)}
+.scr-lb{position:absolute;left:0;right:0;bottom:0;padding:16px 10px 7px;font:700 10px Orbitron;letter-spacing:.08em;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.85));z-index:1}
+.scr-lb b{color:#ff2d3f}
+.scr-live{position:absolute;top:7px;right:7px;z-index:1;font:700 9px Orbitron;letter-spacing:.1em;color:#fff;background:#e3001b;padding:3px 7px 3px 15px;border-radius:4px}
+.scr-live::before{content:"";position:absolute;left:6px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#fff;animation:pulse 1s infinite}
+@keyframes scan{to{background-position:0 100px}}
+@keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+
+/* News */
+.news{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
+.ncard{position:relative;border-radius:20px;overflow:hidden;min-height:260px;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--line);background:var(--bg2);transition:transform .4s}
+.ncard:hover{transform:translateY(-8px)}
+.ncard .art{position:absolute;inset:0;z-index:0;opacity:.85;transition:transform .8s}
+.ncard:hover .art{transform:scale(1.08) rotate(1deg)}
+.ncard > *:not(.art){position:relative;z-index:1}
+.ncard.big{grid-row:span 2;min-height:540px}
+.ncard .date{font:700 12px Orbitron;letter-spacing:.2em;color:var(--gold)}
+.ncard h3{font:700 24px Orbitron;margin:10px 0 8px;line-height:1.2}
+.ncard.big h3{font-size:34px}
+.ncard p{color:#c3c6e0}
+.art1{background:radial-gradient(circle at 70% 30%,rgba(255,45,63,.55),transparent 40%),radial-gradient(circle at 20% 80%,rgba(140,0,18,.8),transparent 50%),linear-gradient(to top,#050505 10%,transparent 70%),#1a0306}
+.art2{background:radial-gradient(circle at 80% 20%,rgba(255,255,255,.35),transparent 45%),linear-gradient(to top,#050505 20%,transparent 80%),#1c1c1c}
+.art3{background:radial-gradient(circle at 30% 20%,rgba(227,0,27,.6),transparent 45%),linear-gradient(to top,#050505 20%,transparent 80%),#160405}
+.art4{background:radial-gradient(circle at 70% 30%,rgba(255,255,255,.25),transparent 45%),linear-gradient(to top,#050505 20%,transparent 80%),#121212}
+.art5{background:radial-gradient(circle at 50% 30%,rgba(255,45,63,.45),transparent 45%),linear-gradient(to top,#050505 20%,transparent 80%),#140304}
+.ncard .emoji{position:absolute;top:22px;right:24px;font-size:54px;z-index:1;animation:float 5s ease-in-out infinite}
+
+/* Servizi */
+.svc-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:56px;align-items:start}
+.svc-photo{position:sticky;top:110px;height:560px;border-radius:24px;overflow:hidden;background:#0b0b0b;box-shadow:0 40px 120px -40px rgba(227,0,27,.55)}
+.svc-photo .sp{position:absolute;inset:0;margin:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.08);transition:opacity 1s,transform 6s ease-out}
+.svc-photo .sp.on{opacity:1;transform:scale(1)}
+.svc-photo .sp::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,0) 40%,rgba(5,5,5,.92)),linear-gradient(90deg,rgba(227,0,27,.3),transparent 65%)}
+.svc-photo figcaption{position:absolute;left:28px;right:28px;bottom:44px;opacity:0;transform:translateY(14px);transition:opacity .25s,transform .25s}
+.svc-photo .sp.on figcaption{opacity:1;transform:none;transition:opacity .6s .4s,transform .6s .4s}
+.svc-photo b{display:block;font:900 32px/1.05 Orbitron;text-transform:uppercase}
+.svc-photo span{display:block;margin-top:8px;color:#ddd;font-size:17px}
+.sp-dots{position:absolute;left:28px;right:28px;bottom:22px;display:flex;gap:6px;z-index:2}
+.sp-dots i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.22);cursor:pointer}
+.sp-dots i.on{background:var(--green2);box-shadow:0 0 10px var(--green2)}
+.services{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;counter-reset:svc}
+.svc{position:relative;cursor:pointer;display:grid;grid-template-columns:44px 1fr;column-gap:18px;padding:22px 0 22px;border-top:1px solid var(--line);counter-increment:svc}
+.svc::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--green2);box-shadow:0 0 12px var(--green2);transition:width .5s}
+.svc:hover::before,.svc.on::before{width:100%}
+.svc::after{content:counter(svc,decimal-leading-zero);position:absolute;right:0;top:22px;font:700 12px Orbitron;color:#4a4a4a;letter-spacing:.1em;transition:color .3s}
+.svc:hover::after,.svc.on::after{color:var(--green2)}
+.svc .ic{grid-row:span 3;font-size:30px;line-height:1;padding-top:2px;filter:drop-shadow(0 0 14px rgba(227,0,27,.7));transition:transform .35s}
+.svc:hover .ic,.svc.on .ic{transform:scale(1.15) rotate(-6deg)}
+.svc h4{font:700 18px Orbitron;text-transform:uppercase;letter-spacing:.03em;padding-right:34px;transition:color .3s}
+.svc:hover h4,.svc.on h4{color:#ff2d3f}
+.svc p{color:var(--muted);font-size:16px;margin-top:6px;line-height:1.45}
+.svc .svc-link{justify-self:start}
+
+/* Orari + mappa */
+.info{display:grid;grid-template-columns:1fr 1.2fr;gap:30px}
+.panel{border-radius:24px;border:1px solid var(--line);background:var(--bg2);padding:36px;position:relative;overflow:hidden}
+.hours{list-style:none}
+.hours li{display:flex;justify-content:space-between;padding:14px 4px;border-bottom:1px dashed var(--line);font-size:19px}
+.hours li.today{color:var(--green2);font-weight:700}
+.hours li.today span::before{content:"▶ ";}
+.hours b{font-family:Orbitron;font-size:14px;text-align:right}
+.status-big{display:flex;align-items:center;gap:12px;margin-bottom:24px;font:700 20px Orbitron}
+.map{border-radius:24px;overflow:hidden;border:1px solid var(--line);min-height:430px;position:relative}
+.map iframe{width:100%;height:100%;min-height:430px;border:0;filter:invert(.92) hue-rotate(180deg) saturate(1.4) contrast(.9)}
+.map .addr{position:absolute;left:20px;bottom:20px;padding:18px 22px;border-radius:16px;background:rgba(5,5,5,.85);backdrop-filter:blur(10px);border:1px solid var(--line)}
+.map .addr b{font:700 18px Orbitron;display:block}
+.map .addr a{color:var(--green2);font-weight:700}
+
+/* Avvisi */
+.alerts{display:grid;gap:14px;max-width:900px}
+.alert{display:flex;gap:18px;align-items:flex-start;padding:20px 24px;border-radius:14px;background:var(--glass);border-left:4px solid var(--gold)}
+.alert.g{border-left-color:var(--green2)}.alert.v{border-left-color:var(--violet2)}
+.alert .when{font:700 12px Orbitron;color:var(--muted);white-space:nowrap;margin-top:4px}
+.alert b{font-size:19px}
+
+/* Gioco responsabile */
+#responsabile{padding:70px 6vw;background:#080606;border-top:1px solid var(--line)}
+.resp{display:grid;grid-template-columns:auto 1fr auto;gap:36px;align-items:center;max-width:1200px}
+.eighteen{width:96px;height:96px;border-radius:50%;border:5px solid #e3001b;display:grid;place-items:center;font:900 34px Orbitron;color:#fff;box-shadow:0 0 30px rgba(255,45,63,.4)}
+.resp p{color:#c8cadf;font-size:17px}
+.resp .tv{padding:18px 24px;border-radius:14px;border:1px solid var(--line);text-align:center}
+.resp .tv b{display:block;font:900 24px Orbitron;color:var(--gold)}
+
+footer{padding:50px 6vw 30px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
+.foot .brand img.b4p{height:40px}
+.social{display:flex;gap:12px}
+.social a{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line);font-weight:700;transition:all .3s}
+.social a:hover{background:var(--violet);border-color:var(--violet)}
+.legal{margin-top:30px;font-size:13px;line-height:1.6;opacity:.8}
+
+/* link servizi */
+.svc-link{display:inline-block;margin-top:12px;font:700 12px Orbitron;letter-spacing:.12em;color:#ff2d3f;border-bottom:1px solid #ff2d3f;padding-bottom:2px;position:relative;z-index:1}
+/* coming soon */
+.gcard .tag{color:#000}
+.gcard.soon .ico,.gcard.soon h3,.gcard.soon p{opacity:.55}
+.gcard.soon .tag{background:#e3001b;color:#fff;animation:pulse 1.6s infinite}
+ .gcard.soon::after{content:"COMING SOON";position:absolute;left:-50px;bottom:22px;transform:rotate(-12deg) translateZ(40px);width:140%;text-align:center;font:900 15px Orbitron;letter-spacing:.35em;padding:8px 0;background:repeating-linear-gradient(45deg,#e3001b 0 14px,#b30016 14px 28px);color:#fff;box-shadow:0 0 30px rgba(227,0,27,.5)}
+.ncard.soon .date{color:#fff;background:#e3001b;padding:3px 10px;border-radius:20px;align-self:flex-start}
+.acard{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:38px;height:54px;border-radius:7px;background:#fff;color:#e3001b;font-family:Georgia,serif;line-height:1;box-shadow:0 0 22px rgba(255,45,63,.6);transform:rotate(-8deg)}
+.acard b{font-size:20px}.acard i{font-style:normal;font-size:21px}
+
+/* galleria sala */
+.gallery{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:18px;perspective:1400px}
+.ph{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s;filter:saturate(1.05) contrast(1.05)}
+.ph:hover{transform:translateZ(30px) rotateX(4deg);box-shadow:0 30px 70px -20px rgba(227,0,27,.7)}
+.ph:hover img{transform:scale(1.08)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75),transparent 55%);pointer-events:none}
+.ph span{position:absolute;left:16px;bottom:14px;z-index:1;font:700 13px Orbitron;letter-spacing:.18em;text-transform:uppercase}
+.ph span::before{content:"";display:inline-block;width:18px;height:2px;background:#e3001b;margin-right:10px;vertical-align:middle;box-shadow:0 0 8px #e3001b}
+.ph.tall{grid-row:span 2}.ph.wide{grid-column:span 2}.ph.big{grid-column:span 2;grid-row:span 2}
+#lightbox{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.92);display:none;place-items:center;padding:4vw;cursor:zoom-out}
+#lightbox.on{display:grid;animation:lbIn .35s ease}
+#lightbox img{max-width:100%;max-height:88vh;border-radius:14px;box-shadow:0 0 80px rgba(227,0,27,.5)}
+@keyframes lbIn{from{opacity:0;transform:scale(.96)}}
+@media (max-width:980px){.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:180px}.ph.wide{grid-column:span 2}}
+
+
+/* ===== GIOCHI: arena (lista + palco) ===== */
+.arena{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:stretch}
+.glist{list-style:none;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.grow{position:relative;display:grid;grid-template-columns:46px 52px 1fr auto;align-items:center;gap:14px;padding:15px 18px 15px 20px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .35s,padding .35s,opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1);overflow:hidden}
+.grow::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--green2);box-shadow:0 0 16px var(--green2);transform:scaleY(0);transition:transform .35s}
+.grow::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(227,0,27,.22),rgba(227,0,27,0) 70%);opacity:0;transition:opacity .35s;pointer-events:none}
+.grow .gn{font:700 13px Orbitron;color:#5a5a5a;letter-spacing:.1em;transition:color .35s}
+.grow .gi{font-size:30px;line-height:1;display:grid;place-items:center;filter:grayscale(.6) brightness(.8);transition:filter .35s,transform .35s}
+.grow .gt b{display:block;font:900 20px Orbitron;text-transform:uppercase;letter-spacing:.04em;color:#bdbdbd;transition:color .35s}
+.grow .gt small{display:none;color:var(--muted);font-size:15px;line-height:1.35;margin-top:4px}
+.grow .tag{font:700 10.5px Orbitron;letter-spacing:.14em;padding:5px 10px;border-radius:30px;border:1px solid rgba(255,255,255,.22);color:#cfcfcf;white-space:nowrap;transition:all .35s}
+.grow.soon .tag{border-color:#e3001b;color:#ff2d3f}
+.grow:hover,.grow.on{padding-left:28px}
+.grow.on::before{transform:scaleY(1)}.grow.on::after,.grow:hover::after{opacity:1}
+.grow.on .gn{color:var(--green2)}
+.grow.on .gi,.grow:hover .gi{filter:none;transform:scale(1.12) rotate(-6deg)}
+.grow.on .gt b,.grow:hover .gt b{color:#fff}
+.grow.on .tag{background:#e3001b;border-color:#e3001b;color:#fff}
+.grow .acard{width:30px;height:42px;border-radius:5px}.grow .acard b{font-size:15px}.grow .acard i{font-size:15px}
+.gstage{position:sticky;top:110px;min-height:560px;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#0b0b0b;box-shadow:0 40px 120px -40px rgba(227,0,27,.55);transform-style:preserve-3d;transition:transform .2s ease-out;isolation:isolate}
+.gs-bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.08);filter:saturate(.75) contrast(1.05);transition:opacity .6s,transform 6s ease-out;z-index:-2}
+.gs-bg.pattern{background:radial-gradient(circle at 70% 30%,rgba(227,0,27,.45),transparent 55%),repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 22px),#0d0d0d}
+.gstage.swap .gs-bg{opacity:0;transform:scale(1.15)}
+.gstage::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,5,5,.15) 0%,rgba(5,5,5,.55) 45%,rgba(5,5,5,.96) 100%),linear-gradient(90deg,rgba(227,0,27,.35),transparent 60%)}
+.gstage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.12),transparent 45%)}
+.gs-num{position:absolute;top:18px;right:26px;font:900 130px/1 Orbitron;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.22)}
+.gs-ico{position:absolute;top:38px;left:36px;font-size:84px;line-height:1;filter:drop-shadow(0 0 30px rgba(227,0,27,.85));animation:gsFloat 4s ease-in-out infinite}
+.gs-ico .acard{width:66px;height:94px;border-radius:10px}.gs-ico .acard b{font-size:34px}.gs-ico .acard i{font-size:34px}
+@keyframes gsFloat{50%{transform:translateY(-12px) rotate(-4deg)}}
+.gs-body{position:absolute;left:36px;right:36px;bottom:34px}
+.gs-tag{display:inline-block;font:700 12px Orbitron;letter-spacing:.2em;padding:6px 14px;border-radius:30px;background:#e3001b;color:#fff;box-shadow:0 0 24px rgba(227,0,27,.6)}
+.gs-body h3{font:900 clamp(30px,3.2vw,46px)/1.05 Orbitron;text-transform:uppercase;margin:16px 0 12px;text-shadow:0 4px 30px rgba(0,0,0,.8)}
+.gs-body p{font-size:20px;color:#e6e6e6;max-width:520px;line-height:1.45}
+.gs-bar{display:flex;gap:6px;margin-top:26px}
+.gs-bar i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden;cursor:pointer}
+.gs-bar i.on::after{content:"";display:block;height:100%;background:var(--green2);box-shadow:0 0 10px var(--green2);animation:gsProg var(--dur,5s) linear forwards}
+.gstage.paused .gs-bar i.on::after{animation-play-state:paused}
+@keyframes gsProg{from{width:0}to{width:100%}}
+.gs-body>*,.gs-ico,.gs-num{transition:opacity .35s,transform .35s}
+.gstage.swap .gs-body>*:not(.gs-bar),.gstage.swap .gs-ico,.gstage.swap .gs-num{opacity:0;transform:translateY(14px)}
+.gs-soon{display:none;position:absolute;top:44px;right:-60px;transform:rotate(35deg);width:260px;text-align:center;font:900 13px Orbitron;letter-spacing:.3em;padding:8px 0;background:repeating-linear-gradient(45deg,#e3001b 0 14px,#b30016 14px 28px);color:#fff;box-shadow:0 0 30px rgba(227,0,27,.5)}
+.gstage.soon .gs-soon{display:block}
+@media (max-width:980px){
+  .arena{display:flex;flex-direction:column;gap:18px}
+  .gstage{order:-1;position:relative;top:auto;min-height:360px;border-radius:20px;touch-action:pan-y}
+  .gs-num{font-size:78px;top:14px;right:16px}
+  .gs-ico{top:22px;left:22px;font-size:58px}
+  .gs-ico .acard{width:46px;height:66px}.gs-ico .acard b{font-size:24px}.gs-ico .acard i{font-size:24px}
+  .gs-body{left:22px;right:22px;bottom:20px}
+  .gs-body h3{font-size:26px;margin:12px 0 8px}
+  .gs-body p{font-size:16px}
+  .gs-tag{font-size:10px;padding:5px 11px}
+  .gs-bar{margin-top:16px}
+  .gs-soon{font-size:10px;top:30px;right:-70px;width:240px}
+  .grow{grid-template-columns:26px 30px 1fr auto;gap:10px;padding:11px 12px 11px 14px}
+  .grow .gn{font-size:11px}
+  .grow .gi{font-size:22px}
+  .grow .gt b{font-size:13.5px;letter-spacing:.02em}
+  .grow .tag{font-size:8.5px;padding:4px 8px;letter-spacing:.1em}
+  .grow:hover,.grow.on{padding-left:20px}
+  .grow .acard{width:20px;height:28px;border-radius:4px}.grow .acard b{font-size:10px}.grow .acard i{font-size:10px}
+}
+
+@media (max-width:980px){.svc-wrap{grid-template-columns:1fr;gap:26px}.svc-photo{position:relative;top:auto;height:300px}.services{grid-template-columns:1fr 1fr;column-gap:32px}}
+@media (max-width:760px){.services{grid-template-columns:1fr}}
+
+/* ===== REGISTRATI ===== */
+.btn-reg{background:#fff;color:#e3001b;box-shadow:0 0 0 2px #e3001b inset,0 0 34px rgba(255,45,63,.55);animation:regPulse 2.4s ease-in-out infinite}
+.btn-reg:hover{background:#e3001b;color:#fff}
+@keyframes regPulse{50%{box-shadow:0 0 0 2px #e3001b inset,0 0 60px rgba(255,45,63,.9)}}
+.nav-reg{position:relative;flex-shrink:0;margin-left:14px;padding:9px 16px;border-radius:40px;font:700 12px Orbitron;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#e3001b,#ff2d3f);box-shadow:0 0 22px rgba(227,0,27,.6);white-space:nowrap;overflow:hidden}
+.nav-reg::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:shine 3s infinite}
+@keyframes shine{0%,60%{left:-80%}100%{left:140%}}
+.reg-fab{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;padding:10px 20px 10px 10px;border-radius:50px;background:rgba(10,10,10,.85);backdrop-filter:blur(10px);border:1px solid rgba(255,45,63,.6);font:700 13px Orbitron;letter-spacing:.1em;text-transform:uppercase;color:#fff;box-shadow:0 10px 40px rgba(227,0,27,.45);transform:translateY(120px);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.3,1.3),opacity .4s}
+.reg-fab.show{transform:none;opacity:1}
+.reg-fab img{width:34px;height:34px;animation:spin 4s linear infinite}
+.reg-fab::before{content:"";position:absolute;inset:-6px;border-radius:50px;border:2px solid rgba(255,45,63,.6);animation:ring 2s ease-out infinite;pointer-events:none}
+@keyframes ring{from{transform:scale(.92);opacity:1}to{transform:scale(1.18);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+#registrati{padding:110px 6vw;overflow:hidden;background:radial-gradient(ellipse at 20% 50%,rgba(227,0,27,.35),transparent 60%),#070707;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.reg-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.reg-wrap h2{margin:14px 0 18px}
+.reg-wrap p{color:#d8d8d8;font-size:19px;max-width:560px}
+.reg-steps{list-style:none;display:flex;flex-direction:column;gap:14px;counter-reset:st}
+.reg-steps li{counter-increment:st;display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.reg-steps li::before{content:counter(st);display:grid;place-items:center;width:54px;height:54px;border-radius:50%;font:900 22px Orbitron;color:#fff;background:radial-gradient(circle,#ff2d3f,#8c0012);box-shadow:0 0 26px rgba(227,0,27,.6)}
+.reg-steps b{display:block;font:700 16px Orbitron;text-transform:uppercase}
+.reg-steps span{color:var(--muted);font-size:16px}
+.reg-note{margin-top:18px;font-size:13px!important;color:var(--muted)!important}
+.reg-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.reg-bigchip{position:absolute;right:-120px;top:50%;width:420px;opacity:.07;transform:translateY(-50%);animation:spin 30s linear infinite;pointer-events:none}
+@media (max-width:980px){.reg-wrap{grid-template-columns:1fr;gap:30px}.nav-reg{display:none}}
+@media (min-width:981px) and (max-width:1280px){.open-pill{display:none!important}.nav-reg{margin-left:10px;padding:8px 13px;font-size:11px}}
+@media (max-width:760px){#registrati{padding:70px 18px}.reg-wrap p{font-size:16px}.reg-fab{right:12px;bottom:12px;font-size:11px;padding:8px 16px 8px 8px}.reg-fab img{width:28px;height:28px}.reg-cta .btn{width:100%;justify-content:center}}
+/* ===== ANIMAZIONI ===== */
+#scrollbar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#8c0012,#ff2d3f,#fff);box-shadow:0 0 14px #ff2d3f;z-index:70;pointer-events:none}
+.rw{display:inline-block;white-space:nowrap}.rl{display:inline-block;text-align:center}
+.rl.spin{color:#ff2d3f;text-shadow:0 0 18px rgba(255,45,63,.9);filter:blur(.4px)}
+.chipfx{position:fixed;width:34px;height:34px;pointer-events:none;z-index:80;will-change:transform,opacity}
+/* cursore glow */
+#cursor{position:fixed;width:380px;height:380px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(255,45,63,.08),transparent 60%);transform:translate(-50%,-50%);mix-blend-mode:screen}
+
+/* responsive */
+@media (max-width:980px){
+  .games{grid-template-columns:repeat(2,1fr)}
+  nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(5,5,5,.96);padding:10px 6vw}
+  nav ul.open{display:flex}
+  nav ul a{display:block;padding:16px 0;font-size:21px;border-bottom:1px solid var(--line)}
+  .burger{display:block}
+  .open-pill{display:none}
+  .hero-stats{left:6vw;right:auto;bottom:90px}
+  .stat{min-width:0;padding:12px 14px}.stat b{font-size:22px}
+  .news{grid-template-columns:1fr}.ncard.big{min-height:360px}
+  .info{grid-template-columns:1fr}
+  .match{grid-template-columns:1fr;padding:30px}
+  .resp{grid-template-columns:1fr;text-align:center}.eighteen{margin:0 auto}
+  .better-badge span{display:none}
+}
+
+@media (max-width:1280px),(max-height:860px){#hero{height:auto;min-height:100vh}.hero-ui{height:auto;min-height:100vh;padding-top:110px;padding-bottom:70px}.hero-stats{position:static;margin-top:34px;align-self:flex-start}}
+
+/* ================= MOBILE (telefono) ================= */
+@media (max-width:760px){
+  body{font-size:16px}
+  #cursor{display:none}
+  section{padding:76px 5vw}
+  .sec-head{margin-bottom:34px}
+  .sec-head p{font-size:16px;margin-top:12px}
+  h2{font-size:clamp(26px,8vw,34px)}
+  .kicker{font-size:10px;letter-spacing:.22em;gap:8px;margin-bottom:12px}
+  .kicker::before{width:24px}
+  /* nav */
+  nav,nav.scrolled{padding:10px 16px}
+  .brand{gap:10px}
+  .brand img.b4p{height:28px}
+  .brand .sep{height:22px}
+  .better-badge img{height:36px}
+  .burger{font-size:26px;padding:4px}
+  /* hero */
+  #hero{height:auto;min-height:0;display:flex;flex-direction:column}
+  #scene{opacity:.55}
+  .hero-ui{height:auto;flex:1;justify-content:flex-start;padding:104px 5vw 0}
+  h1 .hero-mark{width:100%}
+  h1 .l2{font-size:30px;letter-spacing:.5em;margin-top:14px}
+  .hero-sub{font-size:16px;margin-top:18px;line-height:1.55}
+  .hero-cta{flex-direction:column;gap:12px;margin-top:26px}
+  .hero-cta .btn{justify-content:center;width:100%;padding:15px 20px;font-size:13px}
+  .hero-stats{position:static;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:30px 0 48px;align-self:stretch}
+  .hero-ui{min-height:0!important;padding-bottom:0!important}
+  .stat{min-width:0;padding:12px 6px;text-align:center;border-radius:12px}
+  .stat b{font-size:20px}
+  .stat span{font-size:10.5px;font-weight:700;color:#eee;letter-spacing:.04em;display:block;line-height:1.3}
+  .scroll-hint{display:none}
+  .ticker{margin-top:0}
+  .ticker-track{font-size:12px;gap:36px;padding:11px 0}
+  /* giochi: 2 colonne compatte */
+  .games{grid-template-columns:1fr 1fr!important;gap:12px}
+  .gcard{height:auto;min-height:196px;padding:16px 14px;border-radius:16px}
+  .gcard .ico{font-size:36px}
+  .gcard .acard{width:34px;height:48px}.acard b{font-size:18px}.acard i{font-size:18px}
+  .gcard h3{font-size:13px;margin-top:12px;line-height:1.25}
+  .gcard p{font-size:12.5px;line-height:1.4;margin-top:6px}
+  .gcard .tag{top:12px;right:12px;font-size:8px;padding:4px 7px;letter-spacing:.1em}
+  .gcard .num{font-size:70px;bottom:-14px}
+  .games .gcard:last-child:nth-child(odd){grid-column:span 2;min-height:150px}
+  .gcard.soon::after{font-size:9px;letter-spacing:.25em;bottom:14px;padding:5px 0}
+  /* big match */
+  .match{grid-template-columns:1fr auto 1fr;gap:8px;padding:22px 12px;border-radius:20px}
+  .team .crest{width:64px;height:64px;margin-bottom:10px;font-size:16px}
+  .team h4{font-size:13px}
+  .vs .big{font-size:30px}
+  .countdown{gap:4px;margin-top:8px}
+  .countdown div{min-width:40px;padding:6px 2px;border-radius:8px}
+  .countdown b{font-size:17px}
+  .countdown small{font-size:8px;letter-spacing:.1em}
+  .match-note{font-size:13px;padding:0 6px}
+  .screens{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:10px;margin:30px -5vw 0;padding:0 5vw 8px;scroll-snap-type:x mandatory}
+  .screen{flex:0 0 200px;height:113px;scroll-snap-align:start}
+  /* news */
+  .news{gap:12px}
+  .ncard{min-height:0;padding:20px}
+  .ncard.big{min-height:280px}
+  .ncard h3,.ncard.big h3{font-size:19px;padding-right:50px}
+  .ncard.big h3{font-size:23px}
+  .ncard p{font-size:14px}
+  .ncard .emoji{font-size:34px;top:16px;right:16px}
+  .ncard .date{font-size:10px}
+  /* servizi: 2 colonne */
+  .svc-photo{height:210px;border-radius:18px}
+  .svc-photo{position:sticky;top:60px;z-index:3;height:220px}.svc-photo b{font-size:21px}.svc-photo span{font-size:14px}.svc-photo figcaption{left:18px;right:18px;bottom:32px}.sp-dots{left:18px;right:18px;bottom:16px}
+  .svc{grid-template-columns:34px 1fr;column-gap:14px;padding:16px 0}
+  .svc .ic{font-size:24px}
+  .svc h4{font-size:14px;line-height:1.25}
+  .svc p{font-size:14px;line-height:1.4;margin-top:4px}
+  .svc::after{top:17px;font-size:10px}
+  /* galleria */
+  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:140px;gap:10px}
+  .ph{border-radius:12px}
+  .ph span{font-size:9.5px;left:10px;bottom:9px;letter-spacing:.1em}
+  .ph span::before{width:10px;margin-right:6px}
+  /* orari e mappa */
+  .info{gap:14px}
+  .panel{padding:22px 18px;border-radius:18px}
+  .status-big{font-size:14px;align-items:flex-start;line-height:1.4}
+  .status-big .dot{margin-top:5px;flex:0 0 auto}
+  .hours li{font-size:15px;padding:11px 2px;gap:10px}
+  .hours b{font-size:11px}
+  .hours li.fasce{flex-direction:column;gap:6px}.hours li.fasce b{text-align:left;font-size:12px;color:#fff}
+  .map,.map iframe{min-height:340px;border-radius:18px}
+  .map .addr{left:12px;right:12px;bottom:12px;padding:14px 16px}
+  .map .addr b{font-size:15px}
+  /* avvisi */
+  .alert{flex-direction:column;gap:6px;padding:16px 18px}
+  .alert b{font-size:17px}
+  /* gioco responsabile + footer */
+  #responsabile{padding:50px 5vw}
+  .resp{gap:18px}
+  .eighteen{width:76px;height:76px;font-size:26px}
+  .foot{flex-direction:column;align-items:flex-start;gap:22px}
+  .foot .brand img.b4p{height:32px}
+  .better-badge span{display:none}
+}
+@media (max-width:360px){
+  .gcard p{display:none}
+  .gcard{min-height:150px}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="loader"><div><img src="foto/logo-chip.png" alt="" style="width:120px;display:block;margin:auto;animation:spin3d 1.6s cubic-bezier(.6,.1,.4,.9) infinite;filter:drop-shadow(0 0 30px rgba(227,0,27,.8))"><div class="load-txt">CARICAMENTO SALA…</div></div></div>
+<div id="cursor"></div>
+
+<!-- ============ NAV ============ -->
+<nav id="nav">
+  <a href="#hero" class="brand">
+    <img class="b4p" src="foto/logo-big4play.png" alt="Big4Play.live">
+    <span class="sep"></span>
+    <span class="better-badge"><img src="foto/logo-better.png" alt="Better · è Lottomatica"></span>
+  </a>
+  <ul id="menu">
+    <li><a href="#giochi">Giochi</a></li>
+    <li><a href="#live">Live</a></li>
+    <li><a href="#sala">La sala</a></li>
+    <li><a href="#servizi">Servizi</a></li>
+    <li><a href="#orari">Orari</a></li>
+    <li><a href="#avvisi">Avvisi</a></li>
+  </ul>
+  <div class="open-pill"><span class="dot" id="navDot"></span><span id="navStatus">—</span></div>
+  <a class="nav-reg js-reg" href="#registrati">Registrati</a>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header id="hero">
+  <canvas id="scene"></canvas>
+  <div class="hero-ui">
+    <div class="kicker">BERGAMO · VIA BORGO PALAZZO 193</div>
+    <h1><span class="hero-mark"><span class="hero-chip"><img src="foto/logo-chip.png" alt=""></span><img class="hero-logo" src="foto/logo-wordmark.png" alt="BIG4PLAY.live"></span><span class="l2">ARENA</span></h1>
+    <p class="hero-sub">La sala Better del Gruppo Lottomatica nel cuore di Bergamo, in Via Borgo Palazzo 193. Sport in diretta sui maxi schermi, scommesse sportive e virtuali, area slot, biliardo e bar: un ambiente pensato per vivere lo sport insieme.</p>
+    <div class="hero-cta">
+      <a href="#orari" class="btn btn-main">📍 Come arrivare</a>
+      <a href="#giochi" class="btn btn-ghost">Scopri la sala →</a>
+      <a href="#registrati" class="btn btn-reg js-reg">★ Registrati qui</a>
+    </div>
+  <div class="hero-stats">
+      <div class="stat"><b data-count="12">0</b><span>Maxi schermi</span></div>
+      <div class="stat"><b>H24</b><span>Sempre aperti</span></div>
+      <div class="stat"><b>🎱</b><span>Biliardo</span></div>
+      <div class="stat"><b>18+</b><span>Solo adulti</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint"></div>
+</header>
+
+<div class="ticker"><div class="ticker-track" id="ticker"></div></div>
+
+<!-- ============ GIOCHI ============ -->
+<section id="giochi">
+  <div class="grid-bg"></div>
+  <div class="sec-head reveal">
+    <div class="kicker">COSA TROVI IN SALA</div>
+    <h2>Tutti i <em>giochi</em><br>in un'unica arena</h2>
+    <p>Dalle scommesse sportive al live, dai virtuali all'area slot, fino al biliardo: l'offerta completa dei punti Better Lottomatica, con personale in sala sempre a disposizione.</p>
+  </div>
+  <div class="arena">
+    <ol class="glist" id="games"></ol>
+    <div class="gstage" id="gstage"><div class="gs-bg"></div><span class="gs-num"></span><div class="gs-ico"></div><div class="gs-soon">COMING SOON</div>
+      <div class="gs-body"><span class="gs-tag"></span><h3></h3><p></p><div class="gs-bar" id="gsBar"></div></div></div>
+  </div>
+</section>
+
+<!-- ============ LIVE ============ -->
+<section id="live">
+  <div class="sec-head reveal">
+    <div class="kicker">IN DIRETTA SUI NOSTRI SCHERMI</div>
+    <h2>Il <em>big match</em><br>della settimana</h2>
+    <p>Ogni settimana scegliamo la partita da vivere insieme in sala. Arriva prima del fischio d'inizio.</p>
+  </div>
+  <div class="match reveal">
+    <div class="team"><div class="crest" id="tA">ATA</div><h4 id="nA">Atalanta</h4></div>
+    <div class="vs">
+      <div class="big">VS</div>
+      <div class="countdown" id="cd">
+        <div><b>00</b><small>GG</small></div><div><b>00</b><small>ORE</small></div><div><b>00</b><small>MIN</small></div><div><b>00</b><small>SEC</small></div>
+      </div>
+    </div>
+    <div class="team"><div class="crest" id="tB">AVV</div><h4 id="nB">Avversaria</h4></div>
+  </div>
+  <p class="match-note" id="matchNote"></p>
+  <div class="screens reveal">
+    <div class="screen"><div class="scr-in"><svg viewBox="0 0 240 135" preserveAspectRatio="xMidYMid slice"><rect width="240" height="135" fill="#0d5c2a"/><g fill="#0f6a31"><rect x="0" y="0" width="20" height="135"/><rect x="40" y="0" width="20" height="135"/><rect x="80" y="0" width="20" height="135"/><rect x="120" y="0" width="20" height="135"/><rect x="160" y="0" width="20" height="135"/><rect x="200" y="0" width="20" height="135"/></g><g fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.2"><rect x="8" y="8" width="224" height="119"/><line x1="120" y1="8" x2="120" y2="127"/><circle cx="120" cy="67.5" r="16"/><rect x="8" y="40" width="26" height="55"/><rect x="206" y="40" width="26" height="55"/></g><circle cx="60" cy="40" r="3.2" fill="#e3001b" stroke="#000" stroke-width=".6"><animate attributeName="cx" values="60;68;56;60" dur="4s" repeatCount="indefinite"/><animate attributeName="cy" values="40;34;45;40" dur="5s" repeatCount="indefinite"/></circle><circle cx="70" cy="95" r="3.2" fill="#e3001b" stroke="#000" stroke-width=".6"><animate attributeName="cx" values="70;78;66;70" dur="5s" repeatCount="indefinite"/><animate attributeName="cy" values="95;89;100;95" dur="6s" repeatCount="indefinite"/></circle><circle cx="95" cy="67" r="3.2" fill="#e3001b" stroke="#000" stroke-width=".6"><animate attributeName="cx" values="95;103;91;95" dur="6s" repeatCount="indefinite"/><animate attributeName="cy" values="67;61;72;67" dur="5s" repeatCount="indefinite"/></circle><circle cx="100" cy="30" r="3.2" fill="#e3001b" stroke="#000" stroke-width=".6"><animate attributeName="cx" values="100;108;96;100" dur="4s" repeatCount="indefinite"/><animate attributeName="cy" values="30;24;35;30" dur="6s" repeatCount="indefinite"/></circle><circle cx="150" cy="100" r="3.2" fill="#e3001b" stroke="#000" stroke-width=".6"><animate attributeName="cx" values="150;158;146;150" dur="5s" repeatCount="indefinite"/><animate attributeName="cy" values="100;94;105;100" dur="5s" repeatCount="indefinite"/></circle><circle cx="140" cy="40" r="3.2" fill="#fff" stroke="#000" stroke-width=".6"><animate attributeName="cx" values="140;148;136;140" dur="5s" repeatCount="indefinite"/><animate attributeName="cy" values="40;34;45;40" dur="6s" repeatCount="indefinite"/></circle><circle cx="170" cy="70" r="3.2" fill="#fff" stroke="#000" stroke-width=".6"><animate attributeName="cx" values="170;178;166;170" dur="6s" repeatCount="indefinite"/><animate attributeName="cy" values="70;64;75;70" dur="7s" repeatCount="indefinite"/></circle><circle cx="190" cy="95" r="3.2" fill="#fff" stroke="#000" stroke-width=".6"><animate attributeName="cx" values="190;198;186;190" dur="7s" repeatCount="indefinite"/><animate attributeName="cy" values="95;89;100;95" dur="6s" repeatCount="indefinite"/></circle><circle cx="130" cy="80" r="3.2" fill="#fff" stroke="#000" stroke-width=".6"><animate attributeName="cx" values="130;138;126;130" dur="5s" repeatCount="indefinite"/><animate attributeName="cy" values="80;74;85;80" dur="7s" repeatCount="indefinite"/></circle><circle cx="200" cy="50" r="3.2" fill="#fff" stroke="#000" stroke-width=".6"><animate attributeName="cx" values="200;208;196;200" dur="6s" repeatCount="indefinite"/><animate attributeName="cy" values="50;44;55;50" dur="6s" repeatCount="indefinite"/></circle><circle r="2.6" fill="#fff" stroke="#000" stroke-width=".5"><animateMotion dur="6s" repeatCount="indefinite" path="M120,67 L95,67 L100,30 L150,100 L170,70 L215,67 L120,67"/></circle></svg></div><span class="scr-lb"><b>SCHERMO 1</b> SERIE A</span><span class="scr-live">LIVE</span></div>
+    <div class="screen"><div class="scr-in"><svg viewBox="0 0 240 135" preserveAspectRatio="xMidYMid slice"><rect width="240" height="135" fill="#0b3b52"/><g fill="#0d4560"><rect x="0" y="0" width="20" height="135"/><rect x="40" y="0" width="20" height="135"/><rect x="80" y="0" width="20" height="135"/><rect x="120" y="0" width="20" height="135"/><rect x="160" y="0" width="20" height="135"/><rect x="200" y="0" width="20" height="135"/></g><g fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.2"><rect x="8" y="8" width="224" height="119"/><line x1="120" y1="8" x2="120" y2="127"/><circle cx="120" cy="67.5" r="16"/><rect x="8" y="40" width="26" height="55"/><rect x="206" y="40" width="26" height="55"/></g><g opacity=".5"><polygon points="20,0 60,0 140,135 80,135" fill="url(#lg)"><animateTransform attributeName="transform" type="rotate" values="-12 40 0;12 40 0;-12 40 0" dur="5s" repeatCount="indefinite"/></polygon><polygon points="180,0 220,0 160,135 100,135" fill="url(#lg)"><animateTransform attributeName="transform" type="rotate" values="10 200 0;-14 200 0;10 200 0" dur="6s" repeatCount="indefinite"/></polygon></g><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><circle cx="150" cy="45" r="3.2" fill="#fff" stroke="#000" stroke-width=".6"><animate attributeName="cx" values="150;158;146;150" dur="4s" repeatCount="indefinite"/><animate attributeName="cy" values="45;39;50;45" dur="5s" repeatCount="indefinite"/></circle><circle cx="170" cy="85" r="3.2" fill="#fff" stroke="#000" stroke-width=".6"><animate attributeName="cx" values="170;178;166;170" dur="5s" repeatCount="indefinite"/><animate attributeName="cy" values="85;79;90;85" dur="6s" repeatCount="indefinite"/></circle><circle cx="190" cy="60" r="3.2" fill="#fff" stroke="#000" stroke-width=".6"><animate attributeName="cx" values="190;198;186;190" dur="6s" repeatCount="indefinite"/><animate attributeName="cy" values="60;54;65;60" dur="5s" repeatCount="indefinite"/></circle><circle cx="120" cy="70" r="3.2" fill="#e3001b" stroke="#000" stroke-width=".6"><animate attributeName="cx" values="120;128;116;120" dur="5s" repeatCount="indefinite"/><animate attributeName="cy" values="70;64;75;70" dur="6s" repeatCount="indefinite"/></circle><circle cx="160" cy="30" r="3.2" fill="#e3001b" stroke="#000" stroke-width=".6"><animate attributeName="cx" values="160;168;156;160" dur="6s" repeatCount="indefinite"/><animate attributeName="cy" values="30;24;35;30" dur="7s" repeatCount="indefinite"/></circle><circle cx="205" cy="95" r="3.2" fill="#e3001b" stroke="#000" stroke-width=".6"><animate attributeName="cx" values="205;213;201;205" dur="7s" repeatCount="indefinite"/><animate attributeName="cy" values="95;89;100;95" dur="6s" repeatCount="indefinite"/></circle><circle r="2.6" fill="#fff" stroke="#000" stroke-width=".5"><animateMotion dur="3.5s" repeatCount="indefinite" path="M120,70 Q170,20 228,62 L228,62"/></circle><text x="120" y="75" text-anchor="middle" font-family="Orbitron" font-weight="900" font-size="30" fill="#fff" opacity="0" stroke="#e3001b" stroke-width="1">GOL!<animate attributeName="opacity" values="0;0;0;1;0" keyTimes="0;.7;.84;.9;1" dur="3.5s" repeatCount="indefinite"/></text></svg></div><span class="scr-lb"><b>SCHERMO 2</b> CHAMPIONS</span><span class="scr-live">LIVE</span></div>
+    <div class="screen"><div class="scr-in"><svg viewBox="0 0 240 135" preserveAspectRatio="xMidYMid slice"><rect width="240" height="135" fill="#1d4f8c"/><rect x="30" y="15" width="180" height="105" fill="#2a6fbf"/><g fill="none" stroke="#fff" stroke-width="1.3"><rect x="30" y="15" width="180" height="105"/><line x1="30" y1="30" x2="210" y2="30"/><line x1="30" y1="105" x2="210" y2="105"/><line x1="75" y1="30" x2="75" y2="105"/><line x1="165" y1="30" x2="165" y2="105"/><line x1="75" y1="67.5" x2="165" y2="67.5"/></g><line x1="120" y1="10" x2="120" y2="125" stroke="#eee" stroke-width="2.5" stroke-dasharray="2 2"/><rect x="40" y="60" width="6" height="14" rx="3" fill="#fff"><animate attributeName="y" values="40;80;55;40" dur="2.4s" repeatCount="indefinite"/></rect><rect x="194" y="60" width="6" height="14" rx="3" fill="#e3001b"><animate attributeName="y" values="70;45;85;70" dur="2.4s" repeatCount="indefinite"/></rect><circle r="3" fill="#d9ff3a"><animateMotion dur="2.4s" repeatCount="indefinite" path="M48,47 Q120,10 192,52 Q120,25 48,87 Q120,40 192,92 Q120,30 48,47"/></circle></svg></div><span class="scr-lb"><b>SCHERMO 3</b> TENNIS</span><span class="scr-live">LIVE</span></div>
+    <div class="screen"><div class="scr-in"><svg viewBox="0 0 240 135" preserveAspectRatio="xMidYMid slice"><rect width="240" height="135" fill="#b7793d"/><g fill="#c48646"><rect x="0" y="0" width="240" height="6"/><rect x="0" y="12" width="240" height="6"/><rect x="0" y="24" width="240" height="6"/><rect x="0" y="36" width="240" height="6"/><rect x="0" y="48" width="240" height="6"/><rect x="0" y="60" width="240" height="6"/><rect x="0" y="72" width="240" height="6"/><rect x="0" y="84" width="240" height="6"/><rect x="0" y="96" width="240" height="6"/><rect x="0" y="108" width="240" height="6"/><rect x="0" y="120" width="240" height="6"/><rect x="0" y="132" width="240" height="6"/></g><g fill="none" stroke="#fff" stroke-width="1.3"><rect x="6" y="6" width="228" height="123"/><line x1="120" y1="6" x2="120" y2="129"/><circle cx="120" cy="67.5" r="14"/><path d="M234,30 A40,40 0 0 0 234,105"/><rect x="196" y="50" width="38" height="35" fill="rgba(227,0,27,.35)"/></g><rect x="226" y="58" width="2" height="19" fill="#fff"/><circle cx="218" cy="67.5" r="5" fill="none" stroke="#ff5a1f" stroke-width="2"/><circle r="5" fill="#e8721c" stroke="#000" stroke-width=".7"><animateMotion dur="2.6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.6;1" calcMode="linear" path="M150,95 Q185,5 218,67"/></circle><text x="120" y="30" text-anchor="middle" font-family="Orbitron" font-weight="900" font-size="18" fill="#fff" opacity="0">+3<animate attributeName="opacity" values="0;0;1;0" keyTimes="0;.58;.66;1" dur="2.6s" repeatCount="indefinite"/></text></svg></div><span class="scr-lb"><b>SCHERMO 4</b> NBA</span><span class="scr-live">LIVE</span></div>
+    <div class="screen"><div class="scr-in"><svg viewBox="0 0 240 135" preserveAspectRatio="xMidYMid slice"><rect width="240" height="135" fill="#111"/><rect x="0" y="12" width="240" height="22" fill="#222"/><rect x="0" y="36" width="240" height="22" fill="#1a1a1a"/><rect x="0" y="60" width="240" height="22" fill="#222"/><rect x="0" y="84" width="240" height="22" fill="#1a1a1a"/><rect x="0" y="108" width="240" height="22" fill="#222"/><line x1="215" y1="10" x2="215" y2="130" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/><text y="30" font-size="17">🐎<animate attributeName="x" values="-25;250" dur="3.00s" repeatCount="indefinite"/></text><text y="54" font-size="17">🐎<animate attributeName="x" values="-25;250" dur="3.37s" repeatCount="indefinite"/></text><text y="78" font-size="17">🐎<animate attributeName="x" values="-25;250" dur="3.74s" repeatCount="indefinite"/></text><text y="102" font-size="17">🐎<animate attributeName="x" values="-25;250" dur="4.11s" repeatCount="indefinite"/></text><text y="126" font-size="17">🐎<animate attributeName="x" values="-25;250" dur="4.48s" repeatCount="indefinite"/></text></svg></div><span class="scr-lb"><b>SCHERMO 5</b> VIRTUALI</span><span class="scr-live">LIVE</span></div>
+  </div>
+</section>
+
+<!-- ============ SERVIZI ============ -->
+<section id="servizi" style="background:var(--bg2)">
+  <div class="sec-head reveal">
+    <div class="kicker">SERVIZI</div>
+    <h2>Non solo <em>gioco</em></h2>
+    <p>Tutto quello che serve per vivere lo sport in sala: bar, biliardo, maxi schermi, tablet con BetLab e ritiro pacchi.</p>
+  </div>
+  <div class="svc-wrap">
+    <div class="svc-photo reveal" id="svcPhoto"></div>
+    <div class="services" id="svcGrid"></div>
+  </div>
+</section>
+
+<!-- ============ FOTO SALA ============ -->
+<section id="sala">
+  <div class="grid-bg"></div>
+  <div class="sec-head reveal">
+    <div class="kicker">LA SALA</div>
+    <h2>Entra nell'<em>arena</em></h2>
+    <p>Area live con maxi schermi, postazioni scommesse, salotti, biliardo e bar interno. L'ingresso è in Via Borgo Palazzo 193, accanto al supermercato MD.</p>
+  </div>
+  <div class="gallery" id="gallery"></div>
+</section>
+<div id="lightbox"><img alt=""></div>
+
+<!-- ============ REGISTRATI ============ -->
+<section id="registrati">
+  <img class="reg-bigchip" src="foto/logo-chip.png" alt="">
+  <div class="reg-wrap">
+    <div class="reveal">
+      <div class="kicker">CONTO GIOCO LOTTOMATICA</div>
+      <h2>Registrati<br><em>con la tua sala</em></h2>
+      <p>Apri il tuo conto di gioco su Lottomatica tramite Big4Play.live: resti collegato alla sala e il nostro staff ti aiuta di persona per verifica del documento, ricariche e prelievi.</p>
+      <div class="reg-cta"><a href="#" class="btn btn-main js-reg">★ Registrati qui</a><a href="#orari" class="btn btn-ghost">Vieni in sala →</a></div>
+      <p class="reg-note">Registrazione riservata ai maggiori di 18 anni. Il gioco può causare dipendenza patologica: gioca con responsabilità.</p>
+    </div>
+    <ol class="reg-steps reveal">
+      <li><div><b>Registrati online</b><span>Dal tasto "Registrati qui", in pochi minuti.</span></div></li>
+      <li><div><b>Verifica il documento</b><span>Online oppure al banco della sala, con il nostro aiuto.</span></div></li>
+      <li><div><b>Ricarica e preleva in sala</b><span>Al banco Better di Via Borgo Palazzo 193, H24.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ ORARI + MAPPA ============ -->
+<section id="orari">
+  <div class="grid-bg"></div>
+  <div class="sec-head reveal">
+    <div class="kicker">ORARI & DOVE SIAMO</div>
+    <h2>Ti aspettiamo in<br><em>Borgo Palazzo</em></h2>
+  </div>
+  <div class="info">
+    <div class="panel reveal">
+      <div class="status-big"><span class="dot" id="bigDot"></span><span id="bigStatus">—</span></div>
+      <ul class="hours" id="hours"></ul>
+      <p style="color:var(--muted);font-size:15px;margin-top:18px">La sala è <b>aperta 24 ore su 24</b>. Come stabilito dall'<b>Ordinanza del Sindaco di Bergamo n. 7 del 13/06/2016</b>, dalle 7:30 alle 9:30, dalle 12:00 alle 14:00 e dalle 19:00 alle 21:00 il gioco con vincita in denaro (slot, VLT e scommesse) è sospeso: bar, biliardo e maxi schermi restano attivi. Lotto, SuperEnalotto e Totocalcio esclusi.</p>
+    </div>
+    <div class="map reveal">
+      <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Via+Borgo+Palazzo+193,+24125+Bergamo&output=embed" title="Mappa Big4Play Bergamo"></iframe>
+      <div class="addr"><b>Via Borgo Palazzo, 193</b>24125 Bergamo (BG) · accanto a MD<br><a href="https://www.google.com/maps/dir/?api=1&destination=Via+Borgo+Palazzo+193+Bergamo" target="_blank" rel="noopener">Apri il navigatore →</a><br>📞 <a href="tel:+393205597290">+39 320 559 7290</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AVVISI ============ -->
+<section id="avvisi" style="background:var(--bg2)">
+  <div class="sec-head reveal">
+    <div class="kicker">BACHECA</div>
+    <h2>Avvisi <em>importanti</em></h2>
+  </div>
+  <div class="alerts" id="alerts"></div>
+</section>
+
+<!-- ============ GIOCO RESPONSABILE (obbligatorio) ============ -->
+<section id="responsabile">
+  <div class="resp">
+    <div class="eighteen">18+</div>
+    <div>
+      <h3 class="orb" style="font-size:20px;margin-bottom:8px">GIOCA CON RESPONSABILITÀ</h3>
+      <p>Il gioco è vietato ai minori di 18 anni e può causare dipendenza patologica. Gioca solo per divertimento, fissa un limite di spesa e di tempo. In sala è attivo il controllo dell'età. Probabilità di vincita consultabili sul sito ADM e presso la sala.</p>
+    </div>
+    <div class="tv"><small>Telefono Verde Nazionale<br>per le problematiche del gioco</small><b>800 558822</b><small>Istituto Superiore di Sanità</small></div>
+  </div>
+</section>
+
+<a class="reg-fab js-reg" href="#" id="regFab"><img src="foto/logo-chip.png" alt="">Registrati qui</a>
+<div id="scrollbar"></div>
+
+<footer>
+  <div class="foot">
+    <div class="brand">
+      <img class="b4p" src="foto/logo-big4play.png" alt="Big4Play.live">
+      <span class="sep"></span><span class="better-badge"><img src="foto/logo-better.png" alt="Better · è Lottomatica"><span>PUNTO VENDITA BETTER<br>GRUPPO LOTTOMATICA</span></span>
+    </div>
+    <a class="btn btn-reg js-reg" href="#" style="padding:12px 22px;font-size:12px">★ Registrati qui</a>
+    <div class="social">
+      <a href="https://www.instagram.com/big4play.live" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+      <a href="https://www.facebook.com/share/1AUVb2UgD5/" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+      <a href="https://youtube.com/@big4playlive" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
+    </div>
+  </div>
+  <div class="legal">
+    Big4Play.live Bergamo · Via Borgo Palazzo 193, 24125 Bergamo · B.I.G.Consulting SRL · P.IVA 14529561004 · Tel. <a href="tel:+393205597290">+39 320 559 7290</a> · Concessione ADM n. [da inserire] · Punto vendita Better, marchio del Gruppo Lottomatica.<br>
+    Questo sito ha finalità esclusivamente informative su orari, servizi e attività della sala e non costituisce pubblicità al gioco con vincite in denaro. Il gioco è vietato ai minori di 18 anni. · Privacy · Cookie<br>Foto ippica: <a href="https://commons.wikimedia.org/wiki/File:Horse_racing_in_Hong_Kong_2_-_Silks_at_Speed_by_Ricky_Kwok.jpg" target="_blank" rel="noopener">Ricky Kwok</a>, licenza <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, via Wikimedia Commons. Foto esports: <a href="https://commons.wikimedia.org/wiki/File:Geneva_Gaming_Convention_2016_-_setup_01.jpg" target="_blank" rel="noopener">GastelEtzwane</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Foto lotterie: <a href="https://commons.wikimedia.org/wiki/File:Bingo_balls_in_bingo_drum.jpg" target="_blank" rel="noopener">elizaIO</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a>.
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   CONFIG: tutto quello che si aggiorna sta qui
+   ========================================================= */
+const CONFIG = {
+  // Fasce orarie di gioco: Ordinanza del Sindaco di Bergamo n. 7 del 13/06/2016 (stop al gioco 7:30-9:30, 12-14, 19-21).
+  // La sala è aperta H24: il gioco con vincita si ferma solo nelle fasce dell'ordinanza.
+  fasce: [["00:00","07:30"],["09:30","12:00"],["14:00","19:00"],["21:00","24:00"]],
+  // valori di riserva: la partita vera arriva da match.json (aggiornato ogni settimana)
+  match: { casa:"Atalanta", sigla1:"ATA", logo1:"https://a.espncdn.com/i/teamlogos/soccer/500/105.png", ospite:"Napoli", sigla2:"NAP", logo2:"https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
+           data:"2026-12-20T20:45:00+01:00", note:"Serie A · Domenica 20 dicembre, ore 20:45 · In diretta sul maxi schermo principale" },
+  ticker: ["Stasera calcio internazionale sui maxi schermi","Sala climatizzata e Wi-Fi gratuito","Biliardo e bar interno","Punto ritiro pacchi",
+           "Aperti H24 in Via Borgo Palazzo 193","Ingresso riservato ai maggiori di 18 anni","Nuova area live con 12 schermi",
+           "Seguici su Instagram @big4play.live","Via Borgo Palazzo 193 · Bergamo"],
+  giochi: [
+    {ico:"⚽",t:"Scommesse sportive",img:"foto/terminali.webp",d:"Calcio, tennis, basket e oltre 600 eventi al giorno, prematch e live.",c1:"#e3001b",c2:"#ffffff",tag:"SPORT"},
+    {ico:"📺",t:"Live betting",img:"foto/postazioni.webp",d:"Segui le partite sui maxi schermi e consulta le quote in tempo reale ai terminali.",c1:"#ffffff",c2:"#e3001b",tag:"LIVE"},
+    {ico:"🏎️",t:"Virtuali",img:"foto/area-live.webp",d:"Calcio, ippica e levrieri virtuali, con eventi ogni pochi minuti.",c1:"#ff2d3f",c2:"#ffffff",tag:"H24"},
+    {ico:"🎰",t:"Area slot & VLT",img:"foto/slot.webp",d:"Area dedicata e separata, accessibile solo ai maggiorenni.",c1:"#e3001b",c2:"#8c0012",tag:"18+"},
+    {ico:"🎱",t:"Biliardo",img:"foto/biliardo-2.webp",d:"Tavoli da biliardo in sala: sfida gli amici tra una partita e l'altra.",c1:"#ffffff",c2:"#e3001b",tag:"IN SALA"},
+    {ico:"🐎",t:"Ippica",img:"https://upload.wikimedia.org/wikipedia/commons/5/5b/Horse_racing_in_Hong_Kong_2_-_Silks_at_Speed_by_Ricky_Kwok.jpg",d:"Corse italiane e internazionali in diretta.",c1:"#ffffff",c2:"#ff2d3f",tag:"IPPICA"},
+    {ico:'<span class="acard"><b>A</b><i>♥</i></span>',t:"Poker sportivo",pos:"92% 50%",img:"foto/poker.webp",d:"Tornei e serate di poker sportivo in sala. Stiamo preparando il calendario.",c1:"#ff2d3f",c2:"#ffffff",tag:"COMING SOON",soon:true},
+    {ico:"🎮",t:"EA Sports FC",img:"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Geneva_Gaming_Convention_2016_-_setup_01.jpg/1920px-Geneva_Gaming_Convention_2016_-_setup_01.jpg",d:"Tornei esports EA Sports FC sui nostri schermi. Presto le prime date.",c1:"#ffffff",c2:"#e3001b",tag:"COMING SOON",soon:true},
+    {ico:"🍀",t:"Lotterie & numerici",img:"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Bingo_balls_in_bingo_drum.jpg/1920px-Bingo_balls_in_bingo_drum.jpg",d:"Gioca ai giochi numerici e alle lotterie (se disponibili in sala).",c1:"#e3001b",c2:"#ffffff",tag:"LOTTO"}
+  ],
+  news: [
+    {big:true,art:"art1 photo",emoji:"",date:"DICEMBRE 2026",t:"Nuova area live: maxi schermi per vivere lo sport",d:"Più posti a sedere, schermi grandi e audio dedicato per i big match. Ti aspettiamo in Borgo Palazzo."},
+    {art:"art2",emoji:"🎮",date:"COMING SOON",t:"Tornei EA Sports FC in sala",d:"Stiamo preparando i primi tornei esports. Seguici sui social per le date.",soon:true},
+    {art:"art3",emoji:"🎱",date:"IN SALA",t:"Biliardo per tutti",d:"I tavoli da biliardo ti aspettano: vieni a sfidare gli amici, anche durante le pause di gioco."},
+    {art:"art4",emoji:"♥️",date:"COMING SOON",t:"Serate di poker sportivo",d:"Presto le serate di poker sportivo in sala. Chiedi info allo staff.",soon:true},
+    {art:"art5",emoji:"🤝",date:"SEMPRE",t:"Gioco responsabile",d:"Il nostro staff è formato per aiutarti a giocare in modo consapevole."}
+  ],
+  servizi: [
+    ["📺","Maxi schermi","Sport in diretta su tutti gli schermi della sala."],
+    ["📶","Wi-Fi gratuito","Connessione veloce per tutti i clienti."],
+    ["❄️","Sala climatizzata","Ambiente confortevole tutto l'anno."],
+    ["🍸","Bar","Bar interno con caffetteria, bevande e tavolini per guardare le partite.","foto/bar.webp"],
+    ["🛋️","Area relax","Salotti in pelle per sedersi e seguire lo sport sugli schermi.","foto/relax.webp"],
+    ["💳","Ricarica conto gioco","Ricarica il tuo conto gioco online direttamente in sala.","foto/banco.webp"],
+    ["🧾","Pagamenti","Pagamento bollette e servizi (se attivo)."],
+    ["🎱","Biliardo","Tavoli da biliardo in sala per sfidare gli amici."],
+    ["📊","BetLab sui tablet","Tablet in sala con BetLab: statistiche, risultati e analisi delle partite a portata di mano."],
+    ["📦","Ritiro pacchi","Punto di ritiro pacchi: fatti spedire qui i tuoi acquisti online e ritirali quando vuoi."],
+    ["♿","Accessibilità","Ingresso accessibile.","foto/corridoio.webp"],
+    ["🛡️","Controllo età","Accesso consentito solo ai maggiorenni con documento."]
+  ],
+  // Link di registrazione Lottomatica della sala (link affiliato di Nando): incollalo qui tra le virgolette.
+    registratiUrl: "https://www.lottomatica.it/area-personale/registrati?codAff=2020214v26",
+  // Link ufficiale BetLab (lascia vuoto per nasconderlo)
+  betlabUrl: "https://app.betlabhubapp.digital",
+  // Foto della sala (cartella foto/). tall = verticale, wide = orizzontale larga
+  foto: [
+    {src:"foto/ingresso.webp",t:"Ingresso",cls:"tall"},
+    {src:"foto/sala.webp",t:"La sala",cls:"big"},
+    {src:"foto/sala-tavoli.webp",t:"Tavoli e red carpet",cls:"tall"}
+  ],
+  avvisi: [
+    {cls:"",when:"24-26 DIC",t:"Orari natalizi",d:"Nei giorni di festa gli orari possono variare: chiedi in sala o controlla Instagram."},
+    {cls:"g",when:"SEMPRE",t:"Documento d'identità",d:"Per accedere all'area giochi può essere richiesto un documento valido."},
+    {cls:"v",when:"NOVITÀ",t:"Segui i nostri social",d:"Eventi, tornei e aggiornamenti della sala su Instagram e Facebook."}
+  ]
+};
+
+/* ============ RENDER CONTENUTI ============ */
+const $ = s=>document.querySelector(s);
+$('#ticker').innerHTML = [...CONFIG.ticker,...CONFIG.ticker].map(t=>`<span>${t}</span>`).join('');
+$('#games').innerHTML = CONFIG.giochi.map((g,i)=>`
+  <li class="grow reveal ${g.soon?'soon':''}" data-i="${i}">
+    <span class="gn">0${i+1}</span><span class="gi">${g.ico}</span>
+    <span class="gt"><b>${g.t}</b><small>${g.d}</small></span><span class="tag">${g.tag}</span>
+  </li>`).join('');
+$('#svcGrid').innerHTML = CONFIG.servizi.map((s,i)=>{const link=(/BetLab/.test(s[1])&&CONFIG.betlabUrl)?`<a class="svc-link" href="${CONFIG.betlabUrl}" target="_blank" rel="noopener">Scopri BetLab →</a>`:'';return `<div class="svc reveal" data-i="${i}"><div class="ic">${s[0]}</div><h4>${s[1]}</h4><p>${s[2]}</p>${link}</div>`}).join('');
+$('#gallery').innerHTML = CONFIG.foto.map(f=>`<figure class="ph reveal ${f.cls}"><img src="${f.src}" alt="${f.t} - Big4Play Bergamo" loading="lazy"><span>${f.t}</span></figure>`).join('');
+document.querySelectorAll('.ph').forEach(el=>el.onclick=()=>{$('#lightbox img').src=el.querySelector('img').src;$('#lightbox').classList.add('on')});
+$('#lightbox').onclick=()=>$('#lightbox').classList.remove('on');
+$('#alerts').innerHTML = CONFIG.avvisi.map(a=>`<div class="alert ${a.cls} reveal"><span class="when">${a.when}</span><div><b>${a.t}</b><p style="color:var(--muted)">${a.d}</p></div></div>`).join('');
+function crest(el,logo,sigla){el.innerHTML=logo?`<img src="${logo}" alt="${sigla}" onerror="this.parentNode.textContent='${sigla}'">`:sigla}
+function renderMatch(){
+  const M=CONFIG.match;
+  $('#nA').textContent=M.casa;crest($('#tA'),M.logo1,M.sigla1);
+  $('#nB').textContent=M.ospite;crest($('#tB'),M.logo2,M.sigla2);
+  $('#matchNote').textContent=CONFIG.match.note;
+}
+renderMatch();
+// match.json viene aggiornato automaticamente ogni settimana
+fetch('match.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(m=>{if(m&&m.data){CONFIG.match=m;renderMatch();cd()}}).catch(()=>{});
+
+/* ============ ORARI / APERTO ORA ============ */
+const giorni=["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"];
+const toMin=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
+function renderHours(){
+  // ora italiana, qualunque sia il fuso di chi visita
+  const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Rome'})), d=now.getDay(), min=now.getHours()*60+now.getMinutes();
+  const order=[1,2,3,4,5,6,0], F=CONFIG.fasce;
+  $('#hours').innerHTML=order.map(k=>`<li class="${k===d?'today':''}"><span>${giorni[k]}</span><b>Aperto H24</b></li>`).join('')
+    +`<li class="fasce" style="border:0;padding-top:20px"><span>Gioco con vincita</span><b>21:00–07:30 · 09:30–12:00 · 14:00–19:00</b></li>`;
+  const inF=F.find(f=>min>=toMin(f[0])&&min<toMin(f[1]));
+  const next=F.find(f=>toMin(f[0])>min);
+  let txt,nav='Aperto H24';
+  if(inF){txt=`Aperto ora · gioco attivo fino alle ${inF[1]==='24:00'?'07:30':inF[1]}`;}
+  else {txt=`Aperto ora · pausa gioco per ordinanza fino alle ${next?next[0]:'07:30'} (bar, biliardo e TV sempre attivi)`;}
+  ['#navDot','#bigDot'].forEach(s=>$(s).classList.add('on'));
+  $('#navStatus').textContent=nav;$('#bigStatus').textContent=txt;
+}
+renderHours(); setInterval(renderHours,60000);
+
+/* ============ COUNTDOWN ============ */
+function cd(){
+  let t=Math.max(0,(new Date(CONFIG.match.data)-new Date())/1000);
+  const v=[Math.floor(t/86400),Math.floor(t%86400/3600),Math.floor(t%3600/60),Math.floor(t%60)];
+  document.querySelectorAll('#cd b').forEach((b,i)=>b.textContent=String(v[i]).padStart(2,'0'));
+}
+cd(); setInterval(cd,1000);
+
+/* ============ UI: nav, reveal, tilt, cursor, counters ============ */
+addEventListener('scroll',()=>$('#nav').classList.toggle('scrolled',scrollY>40));
+$('#burger').onclick=()=>$('#menu').classList.toggle('open');
+document.querySelectorAll('#menu a').forEach(a=>a.onclick=()=>$('#menu').classList.remove('open'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+/* palco giochi: cambia al passaggio del mouse, scorre da solo */
+(()=>{const st=$('#gstage'),rows=[...document.querySelectorAll('.grow')],G=CONFIG.giochi,bar=$('#gsBar');
+  bar.innerHTML=G.map(()=>'<i></i>').join('');const bars=[...bar.children];let cur=-1,timer,hover=false;
+  const show=i=>{if(i===cur)return;cur=i;const g=G[i];st.classList.add('swap');
+    rows.forEach((r,k)=>r.classList.toggle('on',k===i));bars.forEach((b,k)=>{b.classList.remove('on');if(k===i){void b.offsetWidth;b.classList.add('on')}});
+    setTimeout(()=>{const bg=st.querySelector('.gs-bg');bg.className='gs-bg'+(g.img?'':' pattern');bg.style.backgroundImage=g.img?`url(${g.img})`:'';bg.style.backgroundPosition=g.pos||'';
+      st.querySelector('.gs-num').textContent='0'+(i+1);st.querySelector('.gs-ico').innerHTML=g.ico;st.querySelector('.gs-tag').textContent=g.tag;
+      st.querySelector('h3').textContent=g.t;st.querySelector('p').textContent=g.d;st.classList.toggle('soon',!!g.soon);st.classList.remove('swap')},cur<0?0:280)};
+  const next=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!hover)show((cur+1)%G.length);next()},5000)};
+  rows.forEach((r,i)=>{r.addEventListener('mouseenter',()=>{hover=true;st.classList.add('paused');show(i)});r.addEventListener('click',()=>{show(i);next();if(innerWidth<=980){const t=st.getBoundingClientRect().top;if(t<60)scrollBy({top:t-80,behavior:'smooth'})}})});
+  $('#games').addEventListener('mouseleave',()=>{hover=false;st.classList.remove('paused');next()});
+  bars.forEach((b,i)=>b.addEventListener('click',()=>{show(i);next()}));
+  let tx=null;st.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+  st.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>40){show((cur+(dx<0?1:G.length-1))%G.length);next()}});
+  st.addEventListener('mousemove',e=>{const r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    st.style.transform=`perspective(1400px) rotateY(${(x-.5)*8}deg) rotateX(${(.5-y)*8}deg)`;st.style.setProperty('--mx',x*100+'%');st.style.setProperty('--my',y*100+'%')});
+  st.addEventListener('mouseleave',()=>st.style.transform='');
+  show(0);next();})();
+/* foto servizi: le voci con foto mostrano la loro (nessuna foto ripetuta nel sito) */
+(()=>{const box=$('#svcPhoto'),S=CONFIG.servizi,items=[...document.querySelectorAll('.svc')],P=[];
+  S.forEach((x,i)=>{if(x[3])P.push(i)});
+  box.innerHTML=P.map(i=>`<figure class="sp" style="background-image:url(${S[i][3]})"><figcaption><b>${S[i][0]} ${S[i][1]}</b><span>${S[i][2]}</span></figcaption></figure>`).join('')+'<div class="sp-dots">'+P.map(()=>'<i></i>').join('')+'</div>';
+  const sp=[...box.querySelectorAll('.sp')],dots=[...box.querySelectorAll('.sp-dots i')];let k=-1,t,hold=false;
+  const show=n=>{k=n;sp.forEach((e,j)=>e.classList.toggle('on',j===n));dots.forEach((e,j)=>e.classList.toggle('on',j===n))};
+  const act=i=>{items.forEach((e,j)=>e.classList.toggle('on',j===i));const n=P.indexOf(i);if(n>=0&&n!==k)show(n)};
+  const mob=()=>innerWidth<=760;
+  const loop=()=>{clearInterval(t);t=setInterval(()=>{if(!hold&&!mob())act(P[(k+1)%P.length])},4000)};
+  items.forEach((el,i)=>{el.addEventListener('mouseenter',()=>{hold=true;act(i)});el.addEventListener('mouseleave',()=>{hold=false;loop()});el.addEventListener('click',()=>act(i))});
+  dots.forEach((d,n)=>d.addEventListener('click',()=>{act(P[n]);loop()}));
+  addEventListener('scroll',()=>{if(!mob())return;const y=box.getBoundingClientRect().bottom+40;let best=-1;items.forEach((el,i)=>{if(el.getBoundingClientRect().top<y)best=i});if(best>=0)act(best)},{passive:true});
+  act(P[0]);loop();})();
+/* tasti Registrati */
+(()=>{const url=CONFIG.registratiUrl||'https://www.lottomatica.it/';
+  document.querySelectorAll('.js-reg').forEach(a=>{a.href=url;a.target='_blank';a.rel='noopener sponsored';a.addEventListener('click',e=>chipBurst(e.clientX,e.clientY))});
+  const fab=$('#regFab'),reg=$('#registrati');
+  addEventListener('scroll',()=>{const r=reg.getBoundingClientRect();fab.classList.toggle('show',scrollY>innerHeight*.8&&!(r.top<innerHeight&&r.bottom>0))},{passive:true});})();
+/* esplosione di chip */
+function chipBurst(x,y){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  for(let i=0;i<14;i++){const c=document.createElement('img');c.src='foto/logo-chip.png';c.className='chipfx';c.style.left=(x-17)+'px';c.style.top=(y-17)+'px';document.body.appendChild(c);
+    const a=Math.random()*Math.PI*2,d=90+Math.random()*160,dx=Math.cos(a)*d,dy=Math.sin(a)*d-60;
+    c.animate([{transform:'translate(0,0) scale(.4) rotate(0)',opacity:1},{transform:`translate(${dx}px,${dy+220}px) scale(${.7+Math.random()*.6}) rotate(${(Math.random()-.5)*900}deg)`,opacity:0}],{duration:1100+Math.random()*500,easing:'cubic-bezier(.2,.8,.4,1)'}).onfinish=()=>c.remove()}}
+/* barra di avanzamento */
+(()=>{const b=$('#scrollbar');addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;b.style.transform=`scaleX(${h>0?scrollY/h:0})`},{passive:true})})();
+/* titoli a rulli di slot */
+(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789★♣♥';
+  const prep=h=>{const w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);
+    ns.forEach(n=>{const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(wd=>{if(!wd)return;if(!wd.trim()){f.appendChild(document.createTextNode(wd));return}const w=document.createElement('span');w.className='rw';[...wd].forEach(ch=>{const sp=document.createElement('span');sp.className='rl';sp.textContent=ch;sp.dataset.c=ch;w.appendChild(sp)});f.appendChild(w)});n.replaceWith(f)})};
+  const roll=h=>{const L=[...h.querySelectorAll('.rl')];L.forEach(sp=>{sp.style.width=sp.getBoundingClientRect().width+'px'});
+    L.forEach((sp,i)=>{const end=performance.now()+350+i*45;sp.classList.add('spin');const tick=()=>{if(performance.now()>=end){sp.textContent=sp.dataset.c;sp.classList.remove('spin');return}sp.textContent=CH[Math.random()*CH.length|0];setTimeout(tick,55)};tick()})};
+  const hs=[...document.querySelectorAll('section h2')];
+  document.fonts.ready.then(()=>{hs.forEach(prep);const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){roll(e.target);o.unobserve(e.target)}}),{threshold:.6});hs.forEach(h=>o.observe(h))});})();
+document.querySelectorAll('.gcard').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    c.style.transform=`rotateY(${(x-.5)*22}deg) rotateX(${(.5-y)*22}deg) scale(1.03)`;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
+  c.addEventListener('mouseleave',()=>c.style.transform='');
+});
+const cur=$('#cursor');addEventListener('pointermove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'});
+document.querySelectorAll('[data-count]').forEach(el=>{const end=+el.dataset.count,t0=performance.now()+1200;
+  const step=t=>{const p=Math.min(1,Math.max(0,(t-t0)/1800));el.textContent=Math.round(end*(1-Math.pow(1-p,3)))+(p===1&&end>=600?'+':'');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+addEventListener('load',()=>setTimeout(()=>$('#loader').classList.add('gone'),600));
+setTimeout(()=>$('#loader').classList.add('gone'),4000);
+</script>
+
+<!-- ============ SCENA 3D (Three.js) ============ -->
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const canvas=document.getElementById('scene');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x050505);
+scene.fog=new THREE.FogExp2(0x050505,.045);
+const camera=new THREE.PerspectiveCamera(55,1,.1,200);
+camera.position.set(0,1.2,11);
+
+// luci
+scene.add(new THREE.AmbientLight(0x885555,.6));
+const l1=new THREE.PointLight(0xff2d3f,70,30);l1.position.set(-5,4,5);scene.add(l1);
+const l2=new THREE.PointLight(0xffffff,40,30);l2.position.set(6,-2,4);scene.add(l2);
+const l3=new THREE.PointLight(0xe3001b,60,20);l3.position.set(0,6,2);scene.add(l3);
+
+// texture helper
+function tex(draw,w=512,h=512){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+
+// --- FICHES ---
+function chipTex(col){return tex((g,w,h)=>{g.fillStyle=col;g.beginPath();g.arc(w/2,h/2,w/2,0,7);g.fill();
+  for(let i=0;i<8;i++){g.save();g.translate(w/2,h/2);g.rotate(i*Math.PI/4);g.fillStyle=col==='#f2f2f2'?'#e3001b':'#fff';g.fillRect(-22,-w/2,44,70);g.restore()}
+  g.strokeStyle='rgba(255,255,255,.8)';g.setLineDash([14,10]);g.lineWidth=8;g.beginPath();g.arc(w/2,h/2,w*.33,0,7);g.stroke();
+  g.fillStyle='#0b0a16';g.beginPath();g.arc(w/2,h/2,w*.28,0,7);g.fill();
+  g.fillStyle=(col==='#111111'||col==='#f2f2f2')?'#e3001b':col;g.font='900 84px Orbitron, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('B4P',w/2,h/2+4)})}
+const chipCols=['#e3001b','#111111','#f2f2f2','#b30016','#e3001b'];
+const chipGeo=new THREE.CylinderGeometry(.62,.62,.13,48);
+const chipLogo=new THREE.TextureLoader().load('foto/chip-tex.jpg');chipLogo.colorSpace=THREE.SRGBColorSpace;chipLogo.center.set(.5,.5);
+const objs=[];
+for(let i=0;i<16;i++){
+  const col=chipCols[i%chipCols.length];const t=chipTex(col);
+  const side=new THREE.MeshStandardMaterial({color:col,metalness:.4,roughness:.35,emissive:col,emissiveIntensity:.15});
+  const face=new THREE.MeshStandardMaterial({map:(i%2===0&&chipLogo)?chipLogo:t,metalness:.3,roughness:.4});
+  const m=new THREE.Mesh(chipGeo,[side,face,face]);
+  place(m);objs.push(m);scene.add(m);
+}
+// --- DADI ---
+function dieFace(n){return tex((g,w)=>{g.fillStyle='#f6f6f6';g.fillRect(0,0,w,w);g.fillStyle='#e3001b';
+  const p={1:[[.5,.5]],2:[[.25,.25],[.75,.75]],3:[[.25,.25],[.5,.5],[.75,.75]],4:[[.25,.25],[.75,.25],[.25,.75],[.75,.75]],5:[[.25,.25],[.75,.25],[.5,.5],[.25,.75],[.75,.75]],6:[[.25,.25],[.75,.25],[.25,.5],[.75,.5],[.25,.75],[.75,.75]]}[n];
+  p.forEach(([x,y])=>{g.beginPath();g.arc(x*w,y*w,w*.09,0,7);g.fill()})},256,256)}
+const dieMats=[1,6,2,5,3,4].map(n=>new THREE.MeshStandardMaterial({map:dieFace(n),roughness:.25,metalness:.1}));
+for(let i=0;i<5;i++){const d=new THREE.Mesh(new THREE.BoxGeometry(.8,.8,.8),dieMats);place(d);objs.push(d);scene.add(d)}
+// --- CARTE ---
+function cardTex(s,r,col){return tex((g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);g.strokeStyle=col;g.lineWidth=10;g.strokeRect(14,14,w-28,h-28);
+  g.fillStyle=col;g.font='900 90px Orbitron, sans-serif';g.fillText(r,40,120);g.font='220px serif';g.textAlign='center';g.fillText(s,w/2,h/2+90)},360,512)}
+const backTex=tex((g,w,h)=>{const gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#000');gr.addColorStop(1,'#e3001b');g.fillStyle=gr;g.fillRect(0,0,w,h);
+  g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=3;for(let i=-h;i<w+h;i+=26){g.beginPath();g.moveTo(i,0);g.lineTo(i+h,h);g.stroke()}
+  g.fillStyle='#fff';g.font='900 56px Orbitron, sans-serif';g.textAlign='center';g.fillText('B4P',w/2,h/2+20)},360,512);
+[['♠','A','#111'],['♥','K','#e0123a'],['♦','Q','#e0123a'],['♣','J','#111']].forEach(([s,r,c])=>{
+  const g=new THREE.Group();
+  const f=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.56),new THREE.MeshStandardMaterial({map:cardTex(s,r,c),roughness:.4}));
+  const b=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.56),new THREE.MeshStandardMaterial({map:backTex,roughness:.4}));b.rotation.y=Math.PI;
+  g.add(f,b);place(g);objs.push(g);scene.add(g)});
+// --- PALLONE (wireframe neon) ---
+const ball=new THREE.Group();
+ball.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.3,1),new THREE.MeshBasicMaterial({color:0xff2d3f,wireframe:true})));
+ball.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.25,1),new THREE.MeshStandardMaterial({color:0x0a0a1a,metalness:.8,roughness:.2,flatShading:true})));
+ball.position.set(3.6,.6,1);scene.add(ball);
+// --- ANELLI ---
+const rings=[];
+[[3.2,0xffffff],[3.8,0xe3001b],[4.4,0xff5a66]].forEach(([r,c],i)=>{const m=new THREE.Mesh(new THREE.TorusGeometry(r,.015,8,160),new THREE.MeshBasicMaterial({color:c}));
+  m.position.copy(ball.position);m.rotation.x=Math.PI/2+i*.35;m.rotation.y=i*.5;rings.push(m);scene.add(m)});
+// --- GRIGLIA PAVIMENTO ---
+const grid=new THREE.GridHelper(120,80,0xe3001b,0x3a0a10);grid.position.y=-3.2;grid.material.transparent=true;grid.material.opacity=.55;scene.add(grid);
+// --- PARTICELLE ---
+const N=1800,pos=new Float32Array(N*3),colA=new Float32Array(N*3);const pc=[new THREE.Color(0xff2d3f),new THREE.Color(0xffffff),new THREE.Color(0xe3001b),new THREE.Color(0xffffff)];
+for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*60;pos[i*3+1]=(Math.random()-.5)*30;pos[i*3+2]=(Math.random()-.5)*60;const c=pc[i%4];colA.set([c.r,c.g,c.b],i*3)}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));pg.setAttribute('color',new THREE.BufferAttribute(colA,3));
+const stars=new THREE.Points(pg,new THREE.PointsMaterial({size:.07,vertexColors:true,transparent:true,opacity:.9}));scene.add(stars);
+
+function place(m){
+  // distribuisce gli oggetti intorno, lasciando libera la zona del testo a sinistra
+  const a=Math.random()*Math.PI*2, r=2.5+Math.random()*5.5;
+  m.position.set(1.5+Math.cos(a)*r*1.1,Math.sin(a)*r*.55,-Math.random()*6+1);
+  if(m.position.x<1.2 && innerWidth>800) m.position.z-=6+Math.random()*4; // tiene libero il testo
+  if(innerWidth<=760){m.position.z-=3+Math.random()*3;m.position.x+=1.5;}
+  m.rotation.set(Math.random()*6,Math.random()*6,Math.random()*6);
+  m.userData={sp:new THREE.Vector3((Math.random()-.5)*.8,(Math.random()-.5)*.8,(Math.random()-.5)*.8),ph:Math.random()*6,amp:.15+Math.random()*.3,y0:m.position.y};
+}
+
+// post-processing bloom
+const composer=new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene,camera));
+const bloom=new UnrealBloomPass(new THREE.Vector2(1,1),.9,.6,.2);composer.addPass(bloom);
+
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);composer.setSize(w,h);camera.aspect=w/h;
+  camera.position.z=w<800?15:11;camera.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const clock=new THREE.Clock();
+let visible=true;new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(canvas);
+function loop(){
+  requestAnimationFrame(loop); if(!visible) return;
+  const t=clock.getElapsedTime(), dt=Math.min(clock.getDelta(),.05)||.016, sy=scrollY/innerHeight;
+  objs.forEach(o=>{const u=o.userData;o.rotation.x+=u.sp.x*.02;o.rotation.y+=u.sp.y*.02;o.rotation.z+=u.sp.z*.01;o.position.y=u.y0+Math.sin(t*1.1+u.ph)*u.amp});
+  ball.rotation.y=t*.4;ball.rotation.x=t*.15;
+  rings.forEach((r,i)=>{r.rotation.z=t*(.3+i*.15)*(i%2?-1:1)});
+  stars.rotation.y=t*.02;
+  grid.position.z=(t*2)%1.5;
+  l1.position.x=Math.sin(t*.7)*6;l2.position.y=Math.cos(t*.5)*4;
+  camera.position.x+=(mx*2.2-camera.position.x)*.04;
+  camera.position.y+=(1.2-my*1.4-sy*3-camera.position.y)*.04;
+  camera.lookAt(1,0-sy*2,0);
+  composer.render();
+}
+loop();
+</script>
+</body>
+</html>

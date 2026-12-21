@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://big4playlive.bergamo.it/sitemap.xml
