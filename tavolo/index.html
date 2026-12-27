@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>BetLab in sala, Big4Play Bergamo</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050505;--bg2:#0e0b0b;--bg3:#1d1617;--red:#e3001b;--red2:#ff2d3f;--deep:#8c0012;--ink:#f5f5f5;--mut:#b4adad;--line:#332a2b;--orb:Orbitron,"Arial Black",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg) linear-gradient(#e3001b12 1px,transparent 1px) 0 0/60px 60px;background-image:linear-gradient(#e3001b12 1px,transparent 1px),linear-gradient(90deg,#e3001b12 1px,transparent 1px);color:var(--ink);font:500 18px/1.4 Rajdhani,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--orb);line-height:1.1;text-wrap:balance}
+h2{font-size:21px;font-weight:700}h3{font-size:16px;font-weight:700}
+button:where(:not(#blhost *)),select,input:where(:not(#blhost *)){font:inherit;color:inherit}
+button:where(:not(#blhost *)),a.b{min-height:44px;border:1px solid var(--line);background:var(--bg3);border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+button:where(:not(#blhost *)):hover,a.b:hover{border-color:#fff}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.go{background:linear-gradient(135deg,var(--red),#f01a2f);color:#fff!important;border:0;font:700 15px/1.2 var(--orb);min-height:54px;padding:10px 22px;border-radius:4px;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.go:focus-visible{outline-offset:-5px;outline-color:#fff}
+.go[disabled]{opacity:.45;cursor:default}
+.call{background:#fff;border:2px solid var(--red);color:#c40018;border-radius:4px;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);font-family:var(--orb);font-size:16px!important}
+.mut{color:var(--mut)}.num{font-family:var(--orb);font-weight:700;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{margin-left:auto}
+/* barra demo */
+#bar{position:sticky;top:0;z-index:20;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 16px;background:#000;border-bottom:1px solid var(--line);font-size:16px}
+#bar a{min-height:40px;padding:6px 14px;border-radius:6px;text-decoration:none;color:var(--mut);font-weight:700;display:inline-flex;align-items:center;gap:7px}
+#bar a[aria-current]{background:var(--red);color:#fff}
+#bar i{font-style:normal;background:#fff;color:#c40018;border-radius:20px;padding:0 8px;font-weight:700}
+#split{min-height:40px;padding:4px 12px}@media(max-width:1099px){#split{display:none}}
+#net{font-size:15px;color:var(--mut)}
+#stage{display:grid;grid-template-columns:minmax(0,1fr)}
+#stage.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#stage.two .pane+.pane{border-left:2px solid var(--red)}
+.pane{container-type:inline-size;min-height:calc(100dvh - 58px)}
+.pane[hidden]{display:none}
+.in{max-width:1240px;margin:auto;padding:18px 16px 110px;display:grid;gap:20px}
+/* testata tablet */
+.top{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{display:block;height:44px;width:auto;max-width:100%}
+.where{font:900 clamp(34px,8cqw,60px)/1 var(--orb)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{flex:1 1 130px;min-height:52px;font-size:18px}
+.tabs [aria-pressed=true],.chips [aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red2)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px}
+.cols{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@container(min-width:860px){.cols{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start}.side{position:sticky;top:76px}}
+.stack{display:grid;gap:12px}
+/* macchine */
+.mach{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+.mach button{flex-direction:column;gap:2px;min-height:84px;padding:8px 4px;font-size:15px;border-width:2px}
+.mach b{font:700 19px var(--orb)}
+.mach .libera{border-color:#fff;background:#262021}.mach .prenotata{border-color:var(--red2);background:#4a0009}.mach .prenotata span{color:#ffb3ba}
+.mach .occupata{color:var(--mut)}.mach .me{background:var(--red);border-color:var(--red2);color:#fff}
+/* bar */
+.menu{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.item b{font-size:19px}.qty{display:flex;align-items:center;gap:8px}.qty button{width:44px;padding:0;font-size:24px}.qty .num{min-width:20px;text-align:center}
+.line{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line)}
+.tot{font:900 26px var(--orb);color:#fff}
+/* BetLab, versione sala: vive in #blhost, montato da betlab.js */
+.tw{font-size:36px}
+.bl{height:max(520px,calc(100dvh - 252px));border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}
+#blhost{zoom:1.15;height:100%;display:flex;flex-direction:column;position:relative;container-type:inline-size}
+#blhost :is([dir=auto],input){font-family:Rajdhani,system-ui,sans-serif!important}
+[data-sala=quote]{order:9;flex-basis:100%;padding-bottom:10px}
+@container(min-width:600px){#blhost [data-sala=quote]{order:0;flex:0 0 270px;padding-bottom:0}}
+/* carrello */
+.basket{position:sticky;bottom:12px;z-index:5}
+.basket .go{width:100%;justify-content:space-between}
+@container(min-width:860px){.basket{display:none}}
+/* centrale */
+.kpi{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.kpi div{background:var(--bg2);border-radius:12px;padding:12px 14px}.kpi b{display:block;font:900 27px var(--orb);color:#fff}
+.req{border-left:0;display:grid;gap:10px}.req.n{border:2px solid var(--c)}
+.req .pos{font:900 24px var(--orb)}.tag{background:var(--c);color:#120203;border-radius:6px;padding:1px 9px;font-weight:700;font-size:16px}
+.old{color:var(--red2);font-weight:700}
+.empty{text-align:center;padding:44px 20px;display:grid;gap:14px;justify-items:center}
+.legal{border-top:1px solid var(--line);padding-top:14px;color:var(--mut);font-size:16px;display:flex;gap:12px;align-items:center}
+.legal b{flex:none;width:46px;height:46px;border:3px solid var(--red);border-radius:50%;display:grid;place-items:center;font:700 13px var(--orb);color:#fff}
+/* inizio */
+.hero{padding:clamp(24px,6cqw,64px) 0 8px;display:grid;gap:14px}
+.hero h1{font-weight:900;font-size:clamp(38px,9cqw,92px);line-height:.95}
+.hero .logo{width:min(100%,780px);height:auto;filter:drop-shadow(0 0 28px #e3001b80)}
+.stop{background:var(--deep);border:2px solid var(--red2);border-radius:12px;padding:14px 16px;font-size:20px}.hero p{max-width:640px;font-size:21px}
+.tabl{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.tabl a{text-decoration:none;color:inherit;display:grid;gap:12px;align-content:start}
+.dev{aspect-ratio:4/3;border-radius:20px;border:11px solid #1b1718;outline:1px solid #5a4a4c;background:linear-gradient(#050505b8,#05050526 50%,#0505058c),var(--g) center/cover;display:grid;align-content:space-between;padding:16px;overflow:hidden}
+.dev strong{font:900 clamp(38px,13cqw,56px)/1 var(--orb)}.dev span{background:#050505d9;border-radius:7px;padding:7px 11px;font-weight:700;font-size:16px}
+.tabl a:hover .dev{outline:3px solid var(--red2)}
+dialog{border:1px solid var(--red);border-radius:16px;background:var(--bg2);color:var(--ink);width:min(520px,calc(100vw - 32px));padding:22px;max-height:88dvh;overflow:auto}
+dialog::backdrop{background:#050505d9}
+dialog form,dialog .stack{display:grid;gap:14px}
+dialog input,select{min-height:48px;background:#050505;border:1px solid #fff;border-radius:8px;padding:8px 12px;font-size:18px;width:100%}
+select{width:auto;min-height:44px}
+.code{font:700 24px var(--orb);color:#fff;overflow-wrap:anywhere}
+.tick{background:#fff;color:#111;border-radius:4px;padding:18px;font-family:ui-monospace,monospace;font-size:15px}.tick .line{border-color:#bbb}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--red);color:#fff;font-weight:700;padding:12px 20px;border-radius:8px;z-index:50;max-width:calc(100vw - 32px)}
+#toast:empty{display:none}
+.live #bar,.live:not([data-attivo]) :is(#tv-h,#slip,#tv-b){display:none}
+.live:not([data-attivo]) .cols{display:block}
+</style></head><body>
+<nav id="bar" aria-label="Viste della demo"></nav>
+<main id="stage"><div class="pane" id="p1"></div><div class="pane" id="p2" hidden></div></main>
+<dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<script>
+// Indirizzi pubblici di BetLab, gli stessi dell'app online. Nessuna password qui dentro.
+window.BETLAB_SALA={"api": "https://api.betlabhubapp.digital", "authUrl": "https://nrqngmlgbhmsjcxfyaaj.supabase.co", "authKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5ycW5nbWxnYmhtc2pjeGZ5YWFqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE1MzE4MzYsImV4cCI6MjA5NzEwNzgzNn0.WkDWVcPOPVZVc5YPeHA_imdsG-lV3ABzbXX5g71Kmo8"};
+</script>
+<script src="betlab.js"></script>
+<script>{
+const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>Number(n||0).toLocaleString('it-IT',{style:'currency',currency:'EUR'}),q2=n=>Number(n).toFixed(2).replace('.',',');
+const HOLD=10*60000;
+/* LIVE: pagina sul sito, solo tavolo, con i dati veri. Le richieste alla centrale arrivano quando i tablet avranno il loro archivio comune */
+const LIVE=!!self.BETLAB_SALA;document.body.classList.toggle('live',LIVE);
+/* ---- dati di esempio: menu e macchine; le partite sono in betlab.js ---- */
+const SLOT=[...Array(16)].map((_,i)=>'S'+String(i+1).padStart(2,'0')),VLT=[...Array(8)].map((_,i)=>'V'+String(i+1).padStart(2,'0')),MACH=[...SLOT,...VLT];
+const BUSY=['S02','S03','S07','S08','S11','S14','V01','V04','V05'];
+const TAV=[...Array(12)].map((_,i)=>'T'+String(i+1).padStart(2,'0'));
+const MENU={Caffetteria:[['caffe','Caffè',1.3],['capp','Cappuccino',1.8],['the','Tè caldo',2]],Bibite:[['acqua','Acqua 50 cl',1.2],['cola','Cola',3],['aranc','Aranciata',3],['energy','Energy drink',3.5]],'Birre e cocktail':[['birra','Birra media',5],['spritz','Spritz',6],['gin','Gin tonic',8]],Snack:[['toast','Toast',4.5],['pata','Patatine',3],['panino','Panino caldo',6]]};
+const ITEMS=Object.fromEntries(Object.values(MENU).flat().map(i=>[i[0],i]));
+const odd=p=>Math.max(1.01,+(100/(p*1.06)).toFixed(2));
+/* ---- tipi di richiesta ---- */
+const TY={bar:{n:'Bar',c:'#ffffff',s:['Ricevuto','In preparazione','Consegnato'],go:['Inizia a preparare','Consegnato']},slot:{n:'Prenotazione',c:'#ffb3ba',s:['Da confermare','Confermata','Conclusa'],go:['Conferma','Cliente arrivato']},coda:{n:'In coda',c:'#c9bfc0',s:['In attesa','Tocca a te','Conclusa'],go:['','Cliente arrivato']},call:{n:'Chiamata',c:'#ffd9dc',s:['Inviata','Operatore in arrivo','Risolta'],go:['Vado io','Risolta']},bet:{n:'Scommessa',c:'#ff6b78',s:['In cassa','Stampata','Consegnata'],go:['Segna stampata','Consegnata e incassata']}};
+/* ---- stato ---- */
+let ui={slot:'S07',tav:'T04',split:false,sTab:'mac',tTab:'live',cat:'Caffetteria',cart:{},picks:{},stake:10,fil:'tutte',cTab:'req'};
+try{Object.assign(ui,JSON.parse(localStorage.b4pTablet||'{}'))}catch{}
+const keep=()=>{try{localStorage.b4pTablet=JSON.stringify({slot:ui.slot,tav:ui.tav,split:ui.split})}catch{}};
+let D={req:{},mac:{}},db=null,net='Collegamento in corso',seen=null,sound=false,ac;
+const LK='b4pTabletData';
+const loadL=()=>{try{D=JSON.parse(localStorage[LK]||'')||D}catch{}};
+const q={};
+function put(col,id,v){D[col][id]=v;draw();
+ if(!db){try{localStorage[LK]=JSON.stringify(D)}catch{}return}
+ const k=col+'/'+id;q[k]=(q[k]||Promise.resolve()).then(()=>v?db.doc(k).set(v):db.doc(k).delete()).catch(()=>toast('Non salvato: controlla la connessione e riprova'))}
+const STOP='dalle 7:30 alle 9:30, dalle 12:00 alle 14:00 e dalle 19:00 alle 21:00',inStop=()=>{const[h,m]=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()).split(':').map(Number),t=h*60+m;return[[450,570],[720,840],[1140,1260]].some(([a,b])=>t>=a&&t<b)},stopped=()=>LIVE?inStop():!!D.mac._stop,stopB=()=>stopped()?`<p class="stop"><b>Gioco sospeso in questa fascia oraria.</b> Per ordinanza comunale slot, VLT e scommesse si fermano ${STOP}. Bar, biliardo e maxi schermi restano attivi.</p>`:'',noPlay=()=>stopped()&&(toast('Gioco sospeso in questa fascia: il bar è attivo'),true);
+const reqs=()=>Object.entries(D.req).filter(([,r])=>r).map(([id,r])=>({...r,id})).sort((a,b)=>b.at-a.at);
+const open=r=>r.st<2;
+function mac(id){const o=D.mac[id];if(!o)return{st:BUSY.includes(id)?'occupata':'libera'};if(o.st==='prenotata'&&o.until<Date.now())return{st:'libera'};return o}
+function send(type,from,x={}){const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);put('req',id,{type,from,st:0,at:Date.now(),...x});return id}
+function step(r,st){const n={...D.req[r.id],st};if(st===1)n.t1=Date.now();if(st===2)n.t2=Date.now();put('req',r.id,n)}
+function free(id){const next=reqs().filter(r=>r.type==='coda'&&r.mac===id&&r.st===0).pop();
+ if(next){put('mac',id,{st:'prenotata',by:next.from,until:Date.now()+HOLD});step(next,1);toast(id+' libera: tenuta per '+next.from)}else put('mac',id,{st:'libera'})}
+let tt;function toast(m){$('#toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',3500)}
+/* ---- pezzi comuni ---- */
+const legal=`<footer class="legal"><b>18+</b><p>Il gioco è vietato ai minori di 18 anni e può causare dipendenza patologica. Telefono Verde Nazionale 800 558822.</p></footer>`;
+const BETTER='<img src="foto/logo-better.png" width="494" height="242" alt="Better" style="height:44px;width:auto">';
+const LOGO='<img class="logo" src="foto/logo-big4play.png" width="1600" height="305" alt="Big4Play.live">';
+const sel=(k,list,l)=>`<select id="s-${k}" data-s="${k}" aria-label="${l}">${list.map(x=>`<option ${x===ui[k]?'selected':''}>${x}</option>`).join('')}</select>`;
+const tabs=(k,a)=>`<div class="tabs">${a.map(([v,t])=>`<button data-a="tab" data-k="${k}" data-v="${v}" aria-pressed="${ui[k]===v}">${t}</button>`).join('')}</div>`;
+const ago=t=>{const m=Math.floor((Date.now()-t)/60000);return m<1?'adesso':m<60?m+' min fa':m<1440?Math.floor(m/60)+' h fa':new Date(t).toLocaleDateString('it-IT')};
+const what=r=>r.type==='bar'?(r.items||[]).map(i=>i.n+' × '+i.q).join(', '):r.type==='bet'?(r.picks||[]).length+' '+((r.picks||[]).length===1?'evento':'eventi')+', '+eur(r.stake):r.type==='call'?'Operatore richiesto':'Macchina '+r.mac;
+function mine(from){const a=reqs().filter(r=>r.from===from&&(open(r)||Date.now()-(r.t2||0)<600000)).slice(0,6);
+ return `<section class="card stack"><h2>Le tue richieste</h2>${a.length?a.map(r=>`<div class="line"><span><b>${TY[r.type]?.n||''}</b><br><span class="mut">${esc(what(r))}</span></span><b class="sp" style="color:${r.st===3?'var(--mut)':TY[r.type]?.c}">${r.st===3?'Annullata':esc(TY[r.type]?.s[r.st])}</b></div>`).join(''):'<p class="mut">Qui segui ordini, prenotazioni e chiamate fino alla consegna.</p>'}</section>`}
+const cartSum=()=>Object.entries(ui.cart).reduce((s,[k,n])=>s+n*(ITEMS[k]?.[2]||0),0),cartN=()=>Object.values(ui.cart).reduce((a,b)=>a+b,0);
+function bar(from){const n=cartN();
+ return `<div class="cols"><section class="stack"><div class="chips">${Object.keys(MENU).map(c=>`<button data-a="tab" data-k="cat" data-v="${c}" aria-pressed="${ui.cat===c}">${c}</button>`).join('')}</div>
+ <div class="menu">${MENU[ui.cat].map(([k,t,p])=>`<div class="item"><span><b>${t}</b><br><span class="mut">${eur(p)}</span></span><span class="qty">${ui.cart[k]?`<button data-a="q" data-k="${k}" data-v="-1" aria-label="Togli ${t}">−</button><span class="num">${ui.cart[k]}</span>`:''}<button data-a="q" data-k="${k}" data-v="1" aria-label="Aggiungi ${t}">+</button></span></div>`).join('')}</div><p class="mut">Listino di esempio.</p></section>
+ <aside class="stack side"><section class="card stack" id="ordine"><h2>Il tuo ordine</h2>${n?Object.entries(ui.cart).map(([k,c])=>`<div class="line"><span>${ITEMS[k][1]} × ${c}</span><b class="sp">${eur(c*ITEMS[k][2])}</b></div>`).join('')+`<div class="row"><span>Totale</span><span class="tot sp">${eur(cartSum())}</span></div>`:'<p class="mut">Tocca + per aggiungere qualcosa.</p>'}
+ <button class="go" data-a="order" data-v="${from}" ${n?'':'disabled'}>Porta a ${from}</button><p class="mut">Paghi all'operatore quando arriva.</p></section>${mine(from)}</aside></div>
+ ${n?`<div class="basket"><button class="go" data-a="order" data-v="${from}"><span>Porta a ${from}</span><span>${eur(cartSum())}</span></button></div>`:''}`}
+const head=(from,k,list,l)=>`<header class="top">${LOGO}${BETTER}<span class="sp"></span><label class="row mut">Tablet ${sel(k,list,l)}</label></header>
+ <div class="row"><div><p class="mut">${k==='slot'?'Sei alla macchina':'Sei al tavolo'}</p><h1 class="where">${from}</h1></div><button class="call sp" style="min-height:60px;padding:10px 22px;font-size:19px" data-a="call" data-v="${from}">Chiama operatore</button></div>`;
+/* ---- tablet slot ---- */
+const label=(id,me)=>{const s=mac(id);return s.st==='prenotata'?(s.by===me?'per te':'prenotata'):s.st};
+const grid=(act,me)=>[['Slot',SLOT],['VLT',VLT]].map(([t,l])=>`<div class="stack"><h3>${t}</h3><div class="mach">${l.map(id=>`<button class="${mac(id).st} ${id===me?'me':''}" data-a="${act}" data-v="${id}"><b>${id}</b><span>${id===me?'sei qui':label(id,me)}</span></button>`).join('')}</div></div>`).join('');
+function vSlot(){const f=ui.slot,s=mac(f),held=s.st==='prenotata'&&s.by===f,oth=MACH.find(i=>i!==f&&mac(i).st==='prenotata'&&mac(i).by===f);
+ const left=x=>Math.max(1,Math.ceil((mac(x).until-Date.now())/60000));
+ return head(f,'slot',MACH,'Macchina di questo tablet')+stopB()+tabs('sTab',[['mac','Macchine'],['bar','Ordina al bar']])+(ui.sTab==='bar'?bar(f):`<div class="cols"><section class="card stack"><div class="row"><h2>Prenota una macchina</h2><span class="mut sp">${MACH.filter(i=>mac(i).st==='libera').length} libere ora</span></div><p class="mut">Tocca una macchina libera: resta tua per 10 minuti. Se è occupata puoi metterti in coda.</p>${grid('book',f)}</section>
+ <aside class="stack side"><section class="card stack"><h2>${f}, la tua macchina</h2><p>${held?`Te la teniamo ancora ${left(f)} min.`:'Ti alzi un attimo? La teniamo ferma per te.'}</p><button data-a="hold" data-v="${f}">${held?'Sono tornato':'Tienimela 10 minuti'}</button></section>
+ ${oth?`<section class="card stack" style="border-color:#fff"><h2>${oth} è prenotata per te</h2><p>Hai ancora ${left(oth)} min per arrivare.</p><button data-a="unbook" data-v="${oth}">Annulla prenotazione</button></section>`:''}${mine(f)}</aside></div>`)+legal}
+/* ---- tablet tavolo ---- */
+/* senza quota (dati veri): il prezzo lo dà Lottomatica */
+const q1=q=>q?q2(q):'in cassa',noQ=a=>!a.length||a.some(p=>!p.q);
+const pk=()=>Object.values(ui.picks),tq=()=>pk().reduce((s,p)=>s*p.q,1);
+function slip(){const p=pk();return `<section class="card stack"><h2>La tua scommessa</h2>${p.length?p.map(x=>`<div class="line"><span>${esc(x.t)}<br><b>${esc(x.m)}: ${esc(x.s)}</b></span><b class="num sp">${q1(x.q)}</b><button data-a="unpick" data-v="${x.id}" aria-label="Togli ${esc(x.t)}">×</button></div>`).join('')+`<div class="row"><span>Importo</span><span class="qty sp"><button data-a="stake" data-v="-1" aria-label="Meno">−</button><b class="num">${eur(ui.stake)}</b><button data-a="stake" data-v="1" aria-label="Più">+</button></span></div><div class="chips">${[5,10,20,50].map(v=>`<button data-a="stake" data-k="set" data-v="${v}" aria-pressed="${ui.stake===v}">${v} €</button>`).join('')}</div>
+ <div class="row"><span>Quota totale</span><b class="num sp">${noQ(p)?'Lottomatica':q2(tq())}</b></div>${noQ(p)?'':`<div class="row"><span>Possibile vincita</span><b class="tot sp">${eur(tq()*ui.stake)}</b></div>`}<button class="go" data-a="play">Gioca</button>`:'<p class="mut">Tocca un esito per aggiungerlo qui. Una per partita, quante partite vuoi.</p>'}</section>`}
+/* BetLab resta montato in un nodo suo: draw() rifà solo le parti attorno, così non perde posizione e scheda aperta */
+const blHost=Object.assign(document.createElement('div'),{id:'blhost'});let bl=null;
+function startBet(){if(bl||!self.BetLabSala)return;bl=BetLabSala.mount(blHost,{onChange:p=>{ui.picks=p;draw()},frozen:()=>dlg.open})}
+const setPicks=p=>{ui.picks=p;bl?.setPicks(p)};
+function vTav(){const f=ui.tav;
+ if(ui.tTab==='bar'&&!LIVE)return tavHead(f)+bar(f)+legal;
+ return `<div class="stack" id="tv-h" style="gap:20px">${tavHead(f)}</div><div class="cols"><div class="bl" id="tv-bl"></div><aside class="stack side" id="slip">${slip()}${LIVE?'':mine(f)}</aside></div><div class="basket" id="tv-b">${pk().length?`<button class="go" data-a="play"><span>Gioca, ${pk().length} ${pk().length===1?'evento':'eventi'}</span><span>${noQ(pk())?'':'quota '+q2(tq())}</span></button>`:''}</div>`+legal}
+const tavHead=f=>`<header class="top">${LOGO}<h1 class="where tw">${f}</h1><span class="sp"></span>${LIVE?'':`<button class="call" data-a="call" data-v="${f}">Chiama operatore</button>`}<label class="row mut">Tavolo ${sel('tav',TAV,'Tavolo di questo tablet')}</label></header>`+stopB()+(LIVE?'':tabs('tTab',[['live','Partite e quote'],['bar','Ordina al bar']]));
+function paint(p,html){const old=p.querySelector('#tv-bl');
+ if(old&&html.includes('id="tv-bl"')){const t=document.createElement('template');t.innerHTML=html;for(const id of['tv-h','slip','tv-b'])p.querySelector('#'+id).innerHTML=t.content.querySelector('#'+id).innerHTML;return}
+ p.innerHTML=html;const n=p.querySelector('#tv-bl');if(n){startBet();n.append(blHost)}}
+/* ---- centrale ---- */
+function rq(r){const T=TY[r.type];if(!T)return'';const w=Math.floor((Date.now()-r.at)/60000),nx=T.go[r.st];
+ return `<article class="card req ${r.st===0?'n':''}" style="--c:${T.c}"><div class="row"><span class="pos">${esc(r.from)}</span><span class="tag">${T.n}</span><span class="sp ${open(r)&&w>=5?'old':'mut'}">${ago(r.at)}</span></div>
+ ${r.type==='bar'?(r.items||[]).map(i=>`<div class="line"><b>${esc(i.q)} × ${esc(i.n)}</b><span class="sp">${eur(i.p*i.q)}</span></div>`).join('')+`<div class="row"><span>Da incassare</span><b class="tot sp">${eur(r.tot)}</b></div>`:r.type==='bet'?`${r.code?`<div><span class="mut">Codice prenotazione Lottomatica</span><div class="code">${esc(r.code)}</div></div>`:'<p style="color:#fff;font-weight:700">Senza codice: da inserire al terminale</p>'}${(r.picks||[]).map(p=>`<div class="line"><span>${esc(p.t)}<br><b>${esc(p.m)}: ${esc(p.s)}</b></span><b class="num sp">${q1(p.q)}</b></div>`).join('')}<div class="row"><span>Da incassare</span><b class="tot sp">${eur(r.stake)}</b></div>`:`<p style="font-size:20px"><b>${esc(what(r))}</b>${r.type==='slot'&&r.mac===r.from?', da tenere ferma':''}</p>`}
+ <div class="row"><b style="color:${r.st===3?'var(--mut)':T.c}">${r.st===3?'Annullata':T.s[r.st]}</b><span class="sp"></span>${r.type==='bet'&&r.st<3?`<button data-a="ticket" data-v="${r.id}">Vedi ticket</button>`:''}${open(r)?`<button data-a="st" data-v="${r.id}" data-k="3">Annulla</button>`:`<button data-a="st" data-v="${r.id}" data-k="0">Riapri</button>`}${open(r)&&nx?`<button data-a="st" data-v="${r.id}" data-k="${r.st+1}" style="background:${T.c};color:#120203;border-color:${T.c}">${nx}</button>`:''}</div></article>`}
+function vCen(){const all=reqs(),d0=new Date().setHours(0,0,0,0),td=all.filter(r=>r.at>=d0),op=all.filter(open),dn=td.filter(r=>r.st===2),av=dn.length?dn.reduce((s,r)=>s+(r.t2-r.at),0)/dn.length/60000:null;
+ const flt=r=>ui.fil==='tutte'||r.type===ui.fil||(ui.fil==='slot'&&r.type==='coda'),A=op.filter(flt).sort((a,b)=>a.st-b.st||a.at-b.at),B=all.filter(r=>!open(r)&&flt(r)).slice(0,20);
+ return `<header class="top">${LOGO}<h1 style="font-size:24px">Centrale</h1><span class="sp"></span><button data-a="sound" aria-pressed="${sound}">${sound?'Suono attivo':'Attiva suono'}</button></header>
+ <div class="kpi"><div><b>${op.filter(r=>r.st===0).length}</b>da prendere</div><div><b>${op.filter(r=>r.st===1).length}</b>in corso</div><div><b>${dn.length}</b>concluse oggi</div><div><b>${av==null?'–':av<1?'<1 min':Math.round(av)+' min'}</b>tempo medio</div><div><b>${eur(td.filter(r=>r.type==='bar'&&r.st===2).reduce((s,r)=>s+(+r.tot||0),0))}</b>bar oggi</div></div>
+ ${tabs('cTab',[['req','Richieste'],['map','Macchine'],['log','Concluse']])}
+ ${ui.cTab==='map'?`<section class="card stack"><h2>Stato delle macchine</h2><p class="mut">Tocca una macchina per segnarla occupata o libera. Se qualcuno è in coda, quando la liberi viene tenuta per lui e avvisato sul tablet.</p>${grid('flip','')}</section>`:
+ `<div class="chips">${[['tutte','Tutte'],['bar','Bar'],['bet','Scommesse'],['slot','Macchine'],['call','Chiamate']].map(([v,t])=>`<button data-a="tab" data-k="fil" data-v="${v}" aria-pressed="${ui.fil===v}">${t}</button>`).join('')}</div>
+ ${(ui.cTab==='req'?A:B).length?`<div style="display:grid;gap:14px;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))">${(ui.cTab==='req'?A:B).map(rq).join('')}</div>`:`<div class="card empty"><h2>${ui.cTab==='req'?'Nessuna richiesta aperta':'Ancora niente di concluso'}</h2><p class="mut">Ordina o prenota da un tablet e la richiesta arriva qui da sola.</p><button data-a="fill">Metti qualche richiesta di esempio</button></div>`}`}
+ ${stopB()}<div class="row"><button data-a="stop" aria-pressed="${stopped()}">${stopped()?'Riattiva il gioco':'Prova la pausa di legge'}</button><button data-a="wipe">Azzera la demo</button></div>`}
+/* ---- inizio ---- */
+const vHome=()=>`<div class="hero"><h1>${LOGO}</h1><h2 style="color:var(--red2);font-size:26px">I tablet della sala di Bergamo</h2><p>Apri un tablet, ordina o prenota, poi guarda la richiesta arrivare in centrale. Funziona anche con ogni vista aperta su un dispositivo diverso.</p></div>
+<div class="tabl">${[['slot','S07','Tablet alla slot','Prenota macchina, bar, chiama operatore','url(foto/slot.webp)',['Prenota S05','Ordina al bar']],['tavolo','T04','Tablet al tavolo','BetLab, quote, previsioni, scommessa, bar','url(foto/postazioni.webp)',['Inter 1 - 1 Juventus','Gioca']],['centrale','Staff','Centrale dipendenti','Tutte le richieste, macchine, tempi','url(foto/banco.webp)',['T04: Spritz × 2','S07: chiamata']]].map(([h,n,t,d,g,l])=>`<a href="#${h}"><div class="dev" style="--g:${g}"><strong>${n}</strong><div class="stack" style="gap:7px">${l.map(x=>`<span>${x}</span>`).join('')}</div></div><h2>${t}</h2><p class="mut">${d}</p></a>`).join('')}</div>${legal}`;
+/* ---- disegno ---- */
+const V={slot:vSlot,tavolo:vTav,centrale:vCen},NM={slot:'Slot',tavolo:'Tavolo',centrale:'Centrale'};
+const view=()=>LIVE?'tavolo':V[location.hash.slice(1)]?location.hash.slice(1):'';
+let ready=false;
+function draw(){if(!ready)return;const v=view(),n=reqs().filter(r=>r.st===0).length,two=ui.split&&v&&v!=='centrale'&&innerWidth>=1100;
+ const e=document.activeElement,key=e?.dataset?.a&&['a','k','v'].map(k=>e.dataset[k]?`[data-${k}="${CSS.escape(e.dataset[k])}"]`:'').join(''),pn=e?.closest?.('.pane')?.id;
+ if(e?.tagName==='SELECT')return;
+ $('#bar').innerHTML=`<a href="#inizio" ${v?'':'aria-current="page"'}>Demo</a>`+Object.keys(V).map(k=>`<a href="#${k}" ${v===k?'aria-current="page"':''}>${NM[k]}${k==='centrale'&&n?`<i>${n}</i>`:''}</a>`).join('')+`<span class="sp" id="net">${net}</span>${v&&v!=='centrale'?`<button id="split" data-a="split" aria-pressed="${ui.split}">${ui.split?'Chiudi centrale':'Affianca la centrale'}</button>`:''}`;
+ $('#stage').className=two?'two':'';$('#p2').hidden=!two;
+ paint($('#p1'),`<div class="in">${(V[v]||vHome)()}</div>`);$('#p2').innerHTML=two?`<div class="in">${vCen()}</div>`:'';
+ if(key&&pn)document.querySelector('#'+pn+' '+key)?.focus({preventScroll:true})}
+function beep(){if(!sound)return;try{ac??=new AudioContext();[0,.18].forEach((t,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=i?1175:880;g.gain.setValueAtTime(.18,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+.3);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.3)})}catch{}}
+function arrived(){const ids=reqs().filter(r=>r.st===0).map(r=>r.id);if(seen&&ids.some(i=>!seen.has(i)))beep();seen=new Set([...(seen||[]),...ids])}
+/* ---- finestre ---- */
+const dlg=$('#dlg'),show=h=>{dlg.innerHTML=h;dlg.showModal()};
+const X='<button type="button" data-a="close">Chiudi</button>';
+let onYes=null;const ask=(t,p,y,f)=>{onYes=f;show(`<div class="stack"><h2>${t}</h2><p>${p}</p><div class="row">${X}<button class="go sp" data-a="yes">${y}</button></div></div>`)};
+function sendBet(code){send('bet',ui.tav,{picks:pk().map(({t,m,s,q})=>({t,m,s,q})),stake:ui.stake,code});setPicks({});dlg.close();draw();toast('Inviata in cassa: te la portiamo a '+(ui.tav))}
+const act={
+ tab(b){ui[b.dataset.k]=b.dataset.v;draw()},
+ split(){ui.split=!ui.split;keep();draw()},
+ q(b){const k=b.dataset.k,n=(ui.cart[k]||0)+ +b.dataset.v;if(n>0)ui.cart[k]=Math.min(n,20);else delete ui.cart[k];draw()},
+ order(b){if(!cartN())return;const items=Object.entries(ui.cart).map(([k,c])=>({n:ITEMS[k][1],q:c,p:ITEMS[k][2]})),tot=+cartSum().toFixed(2);ui.cart={};send('bar',b.dataset.v,{items,tot});toast('Ordine inviato al bar')},
+ call(b){const f=b.dataset.v;if(reqs().some(r=>r.type==='call'&&r.from===f&&open(r)))return toast('Operatore già avvisato, sta arrivando');send('call',f);toast('Operatore avvisato')},
+ book(b){if(noPlay())return;const f=ui.slot,id=b.dataset.v,s=mac(id);if(id===f)return toast('Sei già a questa macchina');
+  if(s.st==='prenotata'&&s.by===f)return toast(id+' è già prenotata per te');
+  if(s.st==='libera'){if(MACH.some(i=>i!==f&&mac(i).st==='prenotata'&&mac(i).by===f))return toast('Hai già una prenotazione: annullala per cambiare');
+   return ask('Prenotare '+id+'?','La teniamo per te 10 minuti, poi torna libera.','Prenota',()=>{if(mac(id).st!=='libera')return toast('Appena presa da un altro cliente');put('mac',id,{st:'prenotata',by:f,until:Date.now()+HOLD});send('slot',f,{mac:id});toast(id+' prenotata')})}
+  if(reqs().some(r=>r.type==='coda'&&r.from===f&&r.mac===id&&open(r)))return toast('Sei già in coda per '+id);
+  const n=reqs().filter(r=>r.type==='coda'&&r.mac===id&&r.st===0).length;ask(id+' è '+s.st,n?`Ci sono già ${n} in coda. Ti avvisiamo qui quando tocca a te.`:'Sei il primo in coda. Ti avvisiamo qui appena si libera.','Mettimi in coda',()=>{send('coda',f,{mac:id});toast('Sei in coda per '+id)})},
+ hold(b){const f=b.dataset.v,s=mac(f),r=reqs().find(r=>r.type==='slot'&&r.from===f&&r.mac===f&&open(r));if(s.st==='prenotata'&&s.by===f){put('mac',f,{st:'occupata'});if(r)step(r,2);toast('Bentornato')}else{put('mac',f,{st:'prenotata',by:f,until:Date.now()+HOLD});if(!r)send('slot',f,{mac:f});toast(f+' tenuta per 10 minuti')}},
+ unbook(b){const id=b.dataset.v,r=reqs().find(r=>['slot','coda'].includes(r.type)&&r.from===ui.slot&&r.mac===id&&open(r));if(r)step(r,3);free(id)},
+ flip(b){const id=b.dataset.v;mac(id).st==='libera'?put('mac',id,{st:'occupata'}):free(id)},
+ unpick(b){const p={...ui.picks};delete p[b.dataset.v];setPicks(p);draw()},
+ stake(b){ui.stake=b.dataset.k==='set'?+b.dataset.v:Math.max(2,Math.min(500,ui.stake+ +b.dataset.v));draw()},
+ play(){if(noPlay()||!pk().length)return;show(`<form id="bf"><h2>Gioca ${pk().length} ${pk().length===1?'evento':'eventi'}, ${eur(ui.stake)}</h2>${pk().map(x=>`<div class="line"><span>${esc(x.t)}<br><b>${esc(x.m)}: ${esc(x.s)}</b></span><b class="num sp">${q1(x.q)}</b></div>`).join('')}
+ <a class="b go" href="https://www.lottomatica.it/" target="_blank" rel="noopener">Apri Lottomatica</a>${LIVE?`<p class="mut">Prenota lì la scommessa, poi porta in cassa il codice che ricevi.</p>${X}`:`<p class="mut">Prenota lì la scommessa, poi scrivi qui il codice che ricevi: la stampiamo e la portiamo a ${ui.tav}.</p>
+ <label>Codice prenotazione<input id="code" autocomplete="off" maxlength="40" placeholder="Copialo da Lottomatica"></label><button class="go">Manda in cassa</button><button type="button" data-a="nocode">Non ho il codice, fatela voi</button>${X}`}</form>`)},
+ nocode(){sendBet('')},
+ ticket(b){const r=D.req[b.dataset.v];show(`<div class="stack"><div class="tick"><b>BIG4PLAY.LIVE BERGAMO</b><br>Fac-simile, non valido per la riscossione<div class="line"><span>Posto</span><b class="sp">${esc(r.from)}</b></div>${(r.picks||[]).map(p=>`<div class="line"><span>${esc(p.t)}<br>${esc(p.m)}: ${esc(p.s)}</span><b class="sp">${q1(p.q)}</b></div>`).join('')}<div class="line"><span>Importo</span><b class="sp">${eur(r.stake)}</b></div>${noQ(r.picks||[])?'':`<div class="line"><span>Possibile vincita</span><b class="sp">${eur((r.picks||[]).reduce((s,p)=>s*p.q,1)*r.stake)}</b></div>`}</div><p class="mut">Il biglietto vero esce dal terminale Lottomatica della sala.</p>${X}</div>`)},
+ st(b){const r={...D.req[b.dataset.v],id:b.dataset.v},s=+b.dataset.k;step(r,s);if(r.mac&&s===2)put('mac',r.mac,{st:'occupata'});if(r.mac&&s===3&&mac(r.mac).by===r.from)r.mac===r.from?put('mac',r.mac,{st:'occupata'}):free(r.mac)},
+ stop(){put('mac','_stop',stopped()?null:{st:'on'});toast(stopped()?'Gioco sospeso su tutti i tablet':'Gioco riattivato')},
+ sound(){sound=!sound;beep();draw()},
+ fill(){send('bar','T09',{items:[{n:'Spritz',q:2,p:6},{n:'Patatine',q:1,p:3}],tot:15});send('call','V05');send('bet','T02',{picks:[{t:'Milan - Lazio',m:'Esito finale',s:'1',q:odd(47)},{t:'Lipsia - Friburgo',m:'Gol totali',s:'Over 2,5',q:odd(58)}],stake:10,code:'ESEMPIO-1234'})},
+ wipe(){ask('Azzerare la demo?','Cancella tutte le richieste e riporta le macchine allo stato iniziale, su tutti i dispositivi.','Azzera',()=>{for(const c of['req','mac'])for(const k of Object.keys(D[c]))if(D[c][k])put(c,k,null);toast('Demo azzerata')})},
+ close(){dlg.close()},yes(){dlg.close();onYes?.();onYes=null}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act[b.dataset.a]?.(b)});
+document.addEventListener('change',e=>{const k=e.target.dataset?.s;if(k){ui[k]=e.target.value;ui.cart={};if(k==='tav')setPicks({});keep();e.target.blur();draw()}});
+document.addEventListener('submit',e=>{e.preventDefault();const c=$('#code');if(!c.value.trim()){c.focus();return toast('Scrivi il codice, oppure scegli "fatela voi"')}sendBet(c.value.trim())});
+addEventListener('hashchange',()=>{draw();scrollTo(0,0)});let rw=innerWidth;addEventListener('resize',()=>{if(rw!==innerWidth){rw=innerWidth;draw()}});
+addEventListener('storage',e=>{if(e.key===LK&&!db){loadL();arrived();draw()}});
+setInterval(draw,20000);
+const start=d=>{if(d?.ui)Object.assign(ui,d.ui,{picks:{}});ready=true;draw()};
+self.claude?.hot?.snapshot?.(()=>({ui}));
+self.claude?.hot?.ready?self.claude.hot.ready(start):start({});
+setTimeout(()=>{if(!ready)start({})},1500);
+(async()=>{let x=null;try{x=await self.claude?.use?.('db')}catch{}
+ if(!x){loadL();net='Solo questo dispositivo';arrived();return draw()}
+ db=x;D={req:{},mac:{}};
+ const bad=()=>{net='Collegamento perso';draw()};
+ const sub=(c,ref)=>ref.onSnapshot(s=>{D[c]=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));net='Dispositivi collegati';if(c==='req')arrived();draw()},bad);
+ sub('req',db.collection('req').orderBy('at','desc').limit(150));sub('mac',db.collection('mac'))})();
+}</script></body></html>
