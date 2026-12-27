@@ -106,6 +106,7 @@ select{width:auto;min-height:44px}
 <script>
 // Indirizzi e chiavi pubbliche. Nessuna password qui dentro.
 window.BETLAB_SALA={"api": "https://api.betlabhubapp.digital", "authUrl": "https://nrqngmlgbhmsjcxfyaaj.supabase.co", "authKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5ycW5nbWxnYmhtc2pjeGZ5YWFqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE1MzE4MzYsImV4cCI6MjA5NzEwNzgzNn0.WkDWVcPOPVZVc5YPeHA_imdsG-lV3ABzbXX5g71Kmo8"};
+window.SALA_ARCHIVIO={"url": "https://jiuxvfdcwzniwzevqfxf.supabase.co", "key": "sb_publishable_qY9h2_0LGzS8JVt1jQRMNQ_uuI4UFsB"};
 </script>
 <script src="betlab.js?v=1"></script>
 <script>{
@@ -211,7 +212,7 @@ const KIND=[['slot','Slot'],['vlt','VLT'],['tavolo','Tavoli']],kindOf=t=>t==='sl
 function vSet(){const P=[...MACH,...TAV],voci=D.menu||[],cat=[...new Set(voci.map(v=>v.c))];
  return `<div class="cols"><section class="card stack"><div class="row"><h2>Listino del bar</h2><button class="sp" data-a="voce">Aggiungi voce</button></div>${voci.length?cat.map(c=>`<div><h3>${esc(c)}</h3>${voci.filter(v=>v.c===c).map(v=>`<div class="line"><span class="${v.a?'':'mut'}">${esc(v.n)}${v.a?'':' (esaurito)'}</span><b class="num sp">${eur(v.p)}</b><button data-a="voce" data-v="${v.id}" aria-label="Modifica ${esc(v.n)}">Modifica</button></div>`).join('')}</div>`).join(''):'<p class="mut">Ancora vuoto. Aggiungi la prima voce: appare subito su tutti i tablet.</p>'}</section>
  <aside class="stack"><section class="card stack"><h2>Macchine e tavoli</h2>${KIND.map(([t,n])=>`<div class="line"><span><b>${n}: ${kindOf(t).length}</b><br><span class="mut">${esc(kindOf(t).join(', '))||'nessuno'}</span></span><button class="sp" data-a="posti" data-v="${t}" aria-label="Modifica ${n}">Modifica</button></div>`).join('')}</section>
- <section class="card stack"><div class="row"><h2>Dispositivi</h2><button class="sp" data-a="attiva">Attiva un tablet</button></div>${(D.disp||[]).map(d=>`<div class="line"><span><b>${esc(d.p)}</b><br><span class="${Date.now()-d.v<90000?'mut':'old'}">${Date.now()-d.v<90000?'collegato':'non risponde, visto '+ago(d.v)}</span></span>${d.io?'<span class="mut sp">questo</span>':`<button class="sp" data-a="scollega" data-v="${d.id}" data-k="${esc(d.p)}">Scollega</button>`}</div>`).join('')}</section></aside></div>`}
+ <section class="card stack"><div class="row"><h2>Dispositivi</h2><button class="sp" data-a="attiva">Attiva un tablet</button></div>${(D.disp||[]).map(d=>`<div class="line"><span><b>${esc(d.p)}</b><br><span class="${d.v==null?'mut':'old'}">${d.v==null?'collegato':'non risponde, visto '+ago(d.v)}</span></span>${d.io?'<span class="mut sp">questo</span>':`<button class="sp" data-a="scollega" data-v="${d.id}" data-k="${esc(d.p)}">Scollega</button>`}</div>`).join('')}</section></aside></div>`}
 /* primo avvio: il codice dice al dispositivo se è slot, tavolo o centrale */
 const vAtt=()=>`<div class="hero" style="max-width:560px;margin:auto;width:100%">${LOGO}<h2>Attiva questo dispositivo</h2><p>Scrivi il codice preparato dalla centrale. Il tablet resta legato al suo posto anche se si spegne.</p><form id="att" class="stack"><label class="stack" style="gap:6px">Codice di attivazione<input id="attc" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="XXXX-XXXX"></label><button class="go">Attiva</button></form></div>${legal}`;
 /* ---- disegno ---- */
@@ -270,7 +271,7 @@ setInterval(draw,20000);
 /* ---- archivio comune: ogni azione passa da una funzione sala_*, che controlla ruolo, posto, prezzi e orari ---- */
 let dev=null,vista=null,busy=null,wait=false,miss=0,keyBar='',keyBet='',lastBeep=0;
 const forms={};
-const saveDev=d=>{dev=d;vista=null;try{d?localStorage.b4pSala=JSON.stringify(d):localStorage.removeItem('b4pSala')}catch{}};
+const saveDev=d=>{dev=d;vista=null;if(d)ui.posto=d.posto;try{d?localStorage.b4pSala=JSON.stringify(d):localStorage.removeItem('b4pSala')}catch{}};
 async function rpc(fn,a={}){let r;
  try{r=await fetch(ARC.url+'/rest/v1/rpc/sala_'+fn,{method:'POST',headers:{apikey:ARC.key,'content-type':'application/json'},body:JSON.stringify(fn==='attiva'?a:{p_gettone:dev.gettone,...a}),signal:AbortSignal.timeout(12000)})}catch{throw{net:true}}
  if(r.ok)return r.status===204?null:r.json();
@@ -319,7 +320,7 @@ Object.assign(forms,{
  async posti(f){const l=codici(f.get('l')),bad=l.find(c=>!/^[A-Z0-9-]{1,8}$/.test(c));if(bad)return toast('Codice non valido: '+bad);const go=async()=>{if(await run('posti',{p_tipo:f.get('t'),p_codici:l},'Salvato'))dlg.close()},via=kindOf(f.get('t')).filter(c=>!l.includes(c));
   if(!via.length)return go();dlg.close();ask('Togliere '+esc(via.join(', '))+'?','I tablet attivati su questi posti vengono scollegati.','Togli',go)},
  async attiva(f){const p=f.get('p'),c=await run('codice',{p_posto:p});if(c)show2(`<div class="stack"><h2>Codice per ${esc(p)}</h2><div class="code" style="font-size:42px;text-align:center">${esc(c)}</div><p>Sul tablet apri questo indirizzo e scrivi il codice. Vale 15 minuti e una volta sola.</p><p class="code" style="font-size:17px">${esc(location.host+location.pathname)}</p>${X}</div>`)}});
- try{dev=JSON.parse(localStorage.b4pSala||'null')}catch{}
+ try{dev=JSON.parse(localStorage.b4pSala||'null');if(dev)ui.posto=dev.posto}catch{}
  /* il browser permette il suono solo dopo un tocco: il primo sulla centrale lo accende */
  document.addEventListener('click',e=>{if(dev?.ruolo==='centrale'&&!ac&&!e.target.closest('[data-a=sound]')){sound=true;beep();draw()}});
  const sveglio=()=>{if(!document.hidden){navigator.wakeLock?.request('screen').catch(()=>{});sync()}};document.addEventListener('visibilitychange',sveglio);sveglio();
