@@ -92,6 +92,12 @@ select{width:auto;min-height:44px}
 #toast{position:fixed;inset:auto auto 24px 50%;margin:0;border:0;transform:translateX(-50%);background:var(--red);color:#fff;font-weight:700;padding:12px 20px;border-radius:8px;z-index:50;max-width:calc(100vw - 32px)}
 #toast:empty{display:none}
 .sala #bar{display:none}.sala .pane{min-height:100dvh}#attc{font:700 30px var(--orb);text-align:center;letter-spacing:.08em;text-transform:uppercase}textarea{font:inherit;color:inherit}
+/* scontrino, rotolo da 80 mm */
+#stampa{display:none}.codi{font:700 28px ui-monospace,monospace!important;text-align:center;letter-spacing:.12em}
+@page{margin:4mm}
+@media print{html,body{height:auto;background:#fff!important;color:#000}body>*:not(#stampa){display:none!important}
+#stampa{display:block;max-width:72mm;font:14px/1.35 Arial,sans-serif;color:#000}#stampa p{margin:6px 0}#stampa hr{border:0;border-top:1px dashed #000}
+#stampa .cod{font:700 34px/1.2 ui-monospace,monospace;letter-spacing:.1em;border:2px solid #000;text-align:center;padding:8px 2px;margin:8px 0;overflow-wrap:anywhere}#stampa .po{font-size:20px}}
 /* menu del tablet */
 .tit{font-size:28px}[hidden]{display:none!important}
 .sez{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
@@ -102,7 +108,7 @@ select{width:auto;min-height:44px}
 </style></head><body>
 <nav id="bar" aria-label="Viste della demo"></nav>
 <main id="stage"><div class="pane" id="p1"></div><div class="pane" id="p2" hidden></div></main>
-<dialog id="dlg"></dialog><div id="toast" role="status" popover="manual"></div>
+<dialog id="dlg"></dialog><div id="stampa"></div><div id="toast" role="status" popover="manual"></div>
 <script>
 // Indirizzi e chiavi pubbliche. Nessuna password qui dentro.
 window.BETLAB_SALA={"api": "https://api.betlabhubapp.digital", "authUrl": "https://nrqngmlgbhmsjcxfyaaj.supabase.co", "authKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5ycW5nbWxnYmhtc2pjeGZ5YWFqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE1MzE4MzYsImV4cCI6MjA5NzEwNzgzNn0.WkDWVcPOPVZVc5YPeHA_imdsG-lV3ABzbXX5g71Kmo8"};
@@ -124,7 +130,7 @@ let MENU={Caffetteria:[['caffe','Caffè',1.3],['capp','Cappuccino',1.8],['the','
 let ITEMS=Object.fromEntries(Object.values(MENU).flat().map(i=>[i[0],i]));
 const odd=p=>Math.max(1.01,+(100/(p*1.06)).toFixed(2));
 /* ---- tipi di richiesta ---- */
-const TY={bar:{n:'Bar',c:'#ffffff',s:['Ricevuto','In preparazione','Consegnato'],go:['Inizia a preparare','Consegnato']},slot:{n:'Prenotazione',c:'#ffb3ba',s:['Da confermare','Confermata','Conclusa'],go:['Conferma','Cliente arrivato']},coda:{n:'In coda',c:'#c9bfc0',s:['In attesa','Tocca a te','Conclusa'],go:['','Cliente arrivato']},call:{n:'Chiamata',c:'#ffd9dc',s:['Inviata','Operatore in arrivo','Risolta'],go:['Vado io','Risolta']},bet:{n:'Scommessa',c:'#ff6b78',s:['In cassa','Stampata','Consegnata'],go:['Segna stampata','Consegnata e incassata']}};
+const TY={bar:{n:'Bar',c:'#ffffff',s:['Ricevuto','In preparazione','Consegnato'],go:['Inizia a preparare','Consegnato']},slot:{n:'Prenotazione',c:'#ffb3ba',s:['Da confermare','Confermata','Conclusa'],go:['Conferma','Cliente arrivato']},coda:{n:'In coda',c:'#c9bfc0',s:['In attesa','Tocca a te','Conclusa'],go:['','Cliente arrivato']},call:{n:'Chiamata',c:'#ffd9dc',s:['Inviata','Operatore in arrivo','Risolta'],go:['Vado io','Risolta']},bet:{n:'Scommessa',c:'#ff6b78',s:['In cassa','Stampata','Consegnata'],go:['Stampa','Giocata e consegnata']}};
 /* ---- stato ---- */
 let ui={posto:'T04',split:false,sez:'',cat:'Caffetteria',cart:{},picks:{},stake:10,fil:'tutte',cTab:'req'};
 try{Object.assign(ui,JSON.parse(localStorage.b4pTablet||'{}'))}catch{}
@@ -152,7 +158,7 @@ const LOGO='<img class="logo" src="foto/logo-big4play.png" width="1600" height="
 const sel=(k,list,l)=>`<select id="s-${k}" data-s="${k}" aria-label="${l}">${list.map(x=>`<option ${x===ui[k]?'selected':''}>${x}</option>`).join('')}</select>`;
 const tabs=(k,a)=>`<div class="tabs">${a.map(([v,t])=>`<button data-a="tab" data-k="${k}" data-v="${v}" aria-pressed="${ui[k]===v}">${t}</button>`).join('')}</div>`;
 const ago=t=>{const m=Math.floor((Date.now()-t)/60000);return m<1?'adesso':m<60?m+' min fa':m<1440?Math.floor(m/60)+' h fa':new Date(t).toLocaleDateString('it-IT')};
-const what=r=>r.type==='bar'?(r.items||[]).map(i=>i.n+' × '+i.q).join(', '):r.type==='bet'?(r.picks||[]).length+' '+((r.picks||[]).length===1?'evento':'eventi')+', '+eur(r.stake):r.type==='call'?'Operatore richiesto':'Macchina '+r.mac;
+const what=r=>r.type==='bar'?(r.items||[]).map(i=>i.n+' × '+i.q).join(', '):r.type==='bet'?'Codice '+(r.code||'mancante')+(r.stake?', '+eur(r.stake):''):r.type==='call'?'Operatore richiesto':'Macchina '+r.mac;
 function mine(from){const a=reqs().filter(r=>r.from===from&&(open(r)||Date.now()-(r.t2||0)<600000)).slice(0,6);
  return `<section class="card stack"><h2>Le tue richieste</h2>${a.length?a.map(r=>`<div class="line"><span><b>${TY[r.type]?.n||''}</b><br><span class="mut">${esc(what(r))}</span></span>${r.type==='coda'&&r.st===0?`<button class="sp" data-a="leave" data-v="${r.id}">Esci</button>`:''}<b class="${r.type==='coda'&&r.st===0?'':'sp'}" style="color:${r.st===3?'var(--mut)':TY[r.type]?.c}">${r.st===3?'Annullata':esc(TY[r.type]?.s[r.st])}</b></div>`).join(''):'<p class="mut">Qui segui ordini, prenotazioni e chiamate fino alla consegna.</p>'}</section>`}
 const cartSum=()=>Object.entries(ui.cart).reduce((s,[k,n])=>s+n*(ITEMS[k]?.[2]||0),0),cartN=()=>Object.values(ui.cart).reduce((a,b)=>a+b,0);
@@ -184,7 +190,7 @@ function vSlot(f){const s=mac(f),qui=MACH.includes(f),held=s.st==='prenotata'&&s
 const q1=q=>q?q2(q):'in cassa',noQ=a=>!a.length||a.some(p=>!p.q);
 const pk=()=>Object.values(ui.picks),tq=()=>pk().reduce((s,p)=>s*p.q,1);
 function slip(){const p=pk();return `<section class="card stack"><h2>La tua scommessa</h2>${p.length?p.map(x=>`<div class="line"><span>${esc(x.t)}<br><b>${esc(x.m)}: ${esc(x.s)}</b></span><b class="num sp">${q1(x.q)}</b><button data-a="unpick" data-v="${x.id}" aria-label="Togli ${esc(x.t)}">×</button></div>`).join('')+`<div class="row"><span>Importo</span><span class="qty sp"><button data-a="stake" data-v="-1" aria-label="Meno">−</button><b class="num">${eur(ui.stake)}</b><button data-a="stake" data-v="1" aria-label="Più">+</button></span></div><div class="chips">${[5,10,20,50].map(v=>`<button data-a="stake" data-k="set" data-v="${v}" aria-pressed="${ui.stake===v}">${v} €</button>`).join('')}</div>
- <div class="row"><span>Quota totale</span><b class="num sp">${noQ(p)?'Lottomatica':q2(tq())}</b></div>${noQ(p)?'':`<div class="row"><span>Possibile vincita</span><b class="tot sp">${eur(tq()*ui.stake)}</b></div>`}<button class="go" data-a="play">Gioca</button>`:'<p class="mut">Tocca un esito per aggiungerlo qui. Una per partita, quante partite vuoi.</p>'}</section>`}
+ <div class="row"><span>Quota totale</span><b class="num sp">${noQ(p)?'Lottomatica':q2(tq())}</b></div>${noQ(p)?'':`<div class="row"><span>Possibile vincita</span><b class="tot sp">${eur(tq()*ui.stake)}</b></div>`}<button class="go" data-a="play">Gioca</button>`:'<p class="mut">Tocca un esito per segnarlo qui, poi compila la schedina su Lottomatica.</p><button data-a="play">Gioca su Lottomatica o invia un codice</button>'}</section>`}
 /* BetLab resta montato in un nodo suo: draw() rifà solo le parti attorno, così non perde posizione e scheda aperta */
 const blHost=Object.assign(document.createElement('div'),{id:'blhost'});let bl=null;
 function startBet(){if(bl||!self.BetLabSala)return;bl=BetLabSala.mount(blHost,{onChange:p=>{ui.picks=p;draw()},frozen:()=>dlg.open})}
@@ -196,11 +202,11 @@ function paint(p,html){const old=p.querySelector('#tv-bl');
 /* ---- centrale ---- */
 function rq(r){const T=TY[r.type];if(!T)return'';const w=Math.floor((Date.now()-r.at)/60000),nx=T.go[r.st];
  return `<article class="card req ${r.st===0?'n':''}" style="--c:${T.c}"><div class="row"><span class="pos">${esc(r.from)}</span><span class="tag">${T.n}</span><span class="sp ${open(r)&&w>=5?'old':'mut'}">${ago(r.at)}</span></div>
- ${r.type==='bar'?(r.items||[]).map(i=>`<div class="line"><b>${esc(i.q)} × ${esc(i.n)}</b><span class="sp">${eur(i.p*i.q)}</span></div>`).join('')+`<div class="row"><span>Da incassare</span><b class="tot sp">${eur(r.tot)}</b></div>`:r.type==='bet'?`${r.code?`<div><span class="mut">Codice prenotazione Lottomatica</span><div class="code">${esc(r.code)}</div></div>`:'<p style="color:#fff;font-weight:700">Senza codice: da inserire al terminale</p>'}${(r.picks||[]).map(p=>`<div class="line"><span>${esc(p.t)}<br><b>${esc(p.m)}: ${esc(p.s)}</b></span><b class="num sp">${q1(p.q)}</b></div>`).join('')}<div class="row"><span>Da incassare</span><b class="tot sp">${eur(r.stake)}</b></div>`:`<p style="font-size:20px"><b>${esc(what(r))}</b>${r.type==='slot'&&r.mac===r.from?', da tenere ferma':''}</p>`}
- <div class="row"><b style="color:${r.st===3?'var(--mut)':T.c}">${r.st===3?'Annullata':T.s[r.st]}</b><span class="sp"></span>${r.type==='bet'&&r.st<3?`<button data-a="ticket" data-v="${r.id}">Vedi ticket</button>`:''}${open(r)?`<button data-a="st" data-v="${r.id}" data-k="3">Annulla</button>`:ARC&&r.mac?'':`<button data-a="st" data-v="${r.id}" data-k="0">Riapri</button>`}${open(r)&&nx?`<button data-a="st" data-v="${r.id}" data-k="${r.st+1}" style="background:${T.c};color:#120203;border-color:${T.c}">${nx}</button>`:''}</div></article>`}
+ ${r.type==='bar'?(r.items||[]).map(i=>`<div class="line"><b>${esc(i.q)} × ${esc(i.n)}</b><span class="sp">${eur(i.p*i.q)}</span></div>`).join('')+`<div class="row"><span>Da incassare</span><b class="tot sp">${eur(r.tot)}</b></div>`:r.type==='bet'?`${r.code?`<div><span class="mut">Codice prenotazione Lottomatica</span><div class="code">${esc(r.code)}</div></div>`:'<p style="color:#fff;font-weight:700">Senza codice</p>'}${(r.picks||[]).length?'<p class="mut">Segnate dal cliente in BetLab. Vale la schedina del codice.</p>':''}${(r.picks||[]).map(p=>`<div class="line"><span>${esc(p.t)}<br><b>${esc(p.m)}: ${esc(p.s)}</b></span><b class="num sp">${q1(p.q)}</b></div>`).join('')}${r.stake?`<div class="row"><span>Importo indicato</span><b class="tot sp">${eur(r.stake)}</b></div>`:''}`:`<p style="font-size:20px"><b>${esc(what(r))}</b>${r.type==='slot'&&r.mac===r.from?', da tenere ferma':''}</p>`}
+ <div class="row"><b style="color:${r.st===3?'var(--mut)':T.c}">${r.st===3?'Annullata':T.s[r.st]}</b><span class="sp"></span>${r.type==='bet'&&(r.st===1||r.st===2)?`<button data-a="stampa" data-v="${r.id}">Ristampa</button>`:''}${open(r)?`<button data-a="st" data-v="${r.id}" data-k="3">Annulla</button>`:ARC&&r.mac?'':`<button data-a="st" data-v="${r.id}" data-k="0">Riapri</button>`}${open(r)&&nx?`<button data-a="${r.type==='bet'&&r.st===0?'stampa':'st'}" data-v="${r.id}" data-k="${r.st+1}" style="background:${T.c};color:#120203;border-color:${T.c}">${nx}</button>`:''}</div></article>`}
 function vCen(){const all=reqs(),d0=new Date().setHours(0,0,0,0),td=all.filter(r=>r.at>=d0),op=all.filter(open),dn=td.filter(r=>r.st===2),av=dn.length?dn.reduce((s,r)=>s+(r.t2-r.at),0)/dn.length/60000:null;
  const flt=r=>ui.fil==='tutte'||r.type===ui.fil||(ui.fil==='slot'&&r.type==='coda'),A=op.filter(flt).sort((a,b)=>a.st-b.st||a.at-b.at),B=all.filter(r=>!open(r)&&flt(r)).slice(0,20);
- return `<header class="top">${LOGO}<h1 style="font-size:24px">Centrale</h1><span class="sp"></span><button data-a="sound" aria-pressed="${sound}">${sound?'Suono attivo':'Attiva suono'}</button></header>${lost()}
+ return `<header class="top">${LOGO}<h1 style="font-size:24px">Centrale</h1><span class="sp"></span>${ARC?`<button data-a="auto" aria-pressed="${auto}">${auto?'Stampa automatica attiva':'Attiva stampa automatica'}</button>`:''}<button data-a="sound" aria-pressed="${sound}">${sound?'Suono attivo':'Attiva suono'}</button></header>${lost()}
  <div class="kpi"><div><b>${op.filter(r=>r.st===0).length}</b>da prendere</div><div><b>${op.filter(r=>r.st===1).length}</b>in corso</div><div><b>${dn.length}</b>concluse oggi</div><div><b>${av==null?'–':av<1?'<1 min':Math.round(av)+' min'}</b>tempo medio</div><div><b>${eur(td.filter(r=>r.type==='bar'&&r.st===2).reduce((s,r)=>s+(+r.tot||0),0))}</b>bar oggi</div></div>
  ${tabs('cTab',[['req','Richieste'],['map','Macchine'],['log','Concluse'],...(ARC?[['set','Impostazioni']]:[])])}
  ${ui.cTab==='set'?vSet():ui.cTab==='map'?`<section class="card stack"><h2>Stato delle macchine</h2><p class="mut">Tocca una macchina per segnarla occupata o libera. Se qualcuno è in coda, quando la liberi viene tenuta per lui e avvisato sul tablet.</p>${MACH.length?grid('flip',''):'<p>Nessuna macchina inserita. Aggiungile in Impostazioni.</p>'}</section>`:
@@ -232,7 +238,13 @@ function arrived(){const ids=reqs().filter(r=>r.st===0).map(r=>r.id);if(seen&&id
 const dlg=$('#dlg'),show=h=>{dlg.innerHTML=h;dlg.showModal()};
 const X='<button type="button" data-a="close">Chiudi</button>';
 let onYes=null;const ask=(t,p,y,f)=>{onYes=f;show(`<div class="stack"><h2>${t}</h2><p>${p}</p><div class="row">${X}<button class="go sp" data-a="yes">${y}</button></div></div>`)};
-function sendBet(code){if(ARC)return mandaBet(code);send('bet',ui.posto,{picks:pk().map(({t,m,s,q})=>({t,m,s,q})),stake:ui.stake,code});setPicks({});dlg.close();draw();toast('Inviata in cassa: te la portiamo a '+(ui.posto))}
+/* la schedina si compila sul sito Lottomatica: qui viaggia il suo codice. Le scelte fatte in BetLab restano un promemoria */
+const betDati=code=>({picks:pk().map(({t,m,s,q})=>({t,m,s,q})),stake:pk().length?ui.stake:0,code});
+function sendBet(code){if(ARC)return mandaBet(code);send('bet',ui.posto,betDati(code));setPicks({});dlg.close();draw();toast('Codice inviato in cassa: ti portiamo il biglietto a '+ui.posto)}
+/* scontrino per l'operatore: codice grande, posto, promemoria. Con "Stampa automatica" esce appena arriva */
+let auto=false;try{auto=localStorage.b4pStampa==='1'}catch{}
+const ora=t=>new Date(t).toLocaleString('it-IT',{timeZone:'Europe/Rome',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+function stampa(r){$('#stampa').innerHTML=`<b>BIG4PLAY.LIVE BERGAMO</b><p>Prenotazione Lottomatica da giocare</p><div class="cod">${esc(r.code||'SENZA CODICE')}</div><p class="po">Portare a <b>${esc(r.from)}</b></p><p>${ora(r.at)}${r.stake?'<br>Importo indicato: '+eur(r.stake):''}</p>${(r.picks||[]).length?`<hr><p>Segnate dal cliente:</p>${r.picks.map(p=>`<p>${esc(p.t)}<br><b>${esc(p.m)}: ${esc(p.s)}</b></p>`).join('')}`:''}<hr><p>Promemoria interno. Non è una ricevuta di gioco e non vale per la riscossione.</p>`;print()}
 const act={
  tab(b){ui[b.dataset.k]=b.dataset.v;draw();if(b.dataset.k==='sez')scrollTo(0,0)},
  split(){ui.split=!ui.split;keep();draw()},
@@ -250,11 +262,12 @@ const act={
  flip(b){const id=b.dataset.v;mac(id).st==='libera'?put('mac',id,{st:'occupata'}):free(id)},
  unpick(b){const p={...ui.picks};delete p[b.dataset.v];setPicks(p);draw()},
  stake(b){ui.stake=b.dataset.k==='set'?+b.dataset.v:Math.max(2,Math.min(500,ui.stake+ +b.dataset.v));draw()},
- play(){if(noPlay()||!pk().length)return;show(`<form id="bf"><h2>Gioca ${pk().length} ${pk().length===1?'evento':'eventi'}, ${eur(ui.stake)}</h2>${pk().map(x=>`<div class="line"><span>${esc(x.t)}<br><b>${esc(x.m)}: ${esc(x.s)}</b></span><b class="num sp">${q1(x.q)}</b></div>`).join('')}
- <a class="b go" href="https://www.lottomatica.it/" target="_blank" rel="noopener">Apri Lottomatica</a><p class="mut">Prenota lì la scommessa, poi scrivi qui il codice che ricevi: la stampiamo e la portiamo a ${ui.posto}.</p>
- <label>Codice prenotazione<input id="code" autocomplete="off" maxlength="40" placeholder="Copialo da Lottomatica"></label><button class="go">Manda in cassa</button><button type="button" data-a="nocode">Non ho il codice, fatela voi</button>${X}</form>`)},
- nocode(){sendBet('')},
- ticket(b){const r=D.req[b.dataset.v];show(`<div class="stack"><div class="tick"><b>BIG4PLAY.LIVE BERGAMO</b><br>Fac-simile, non valido per la riscossione<div class="line"><span>Posto</span><b class="sp">${esc(r.from)}</b></div>${(r.picks||[]).map(p=>`<div class="line"><span>${esc(p.t)}<br>${esc(p.m)}: ${esc(p.s)}</span><b class="sp">${q1(p.q)}</b></div>`).join('')}<div class="line"><span>Importo</span><b class="sp">${eur(r.stake)}</b></div>${noQ(r.picks||[])?'':`<div class="line"><span>Possibile vincita</span><b class="sp">${eur((r.picks||[]).reduce((s,p)=>s*p.q,1)*r.stake)}</b></div>`}</div><p class="mut">Il biglietto vero esce dal terminale Lottomatica della sala.</p>${X}</div>`)},
+ play(){if(noPlay())return;const p=pk();show(`<form id="bf"><h2>Gioca con Lottomatica</h2>${p.length?`<p class="mut">Le tue scelte, da riportare nella schedina:</p>${p.map(x=>`<div class="line"><span>${esc(x.t)}<br><b>${esc(x.m)}: ${esc(x.s)}</b></span><b class="num sp">${x.q?q2(x.q):''}</b></div>`).join('')}<div class="line"><span>Importo</span><b class="num sp">${eur(ui.stake)}</b></div>`:''}
+ <p><b>1.</b> Compila la schedina su Lottomatica e tocca "Prenota".</p><a class="b go" href="https://www.lottomatica.it/" target="_blank" rel="noopener">Apri Lottomatica</a>
+ <p><b>2.</b> Torna qui e scrivi il codice che ti ha dato.</p><label>Codice prenotazione<input id="code" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20" class="codi"></label>
+ <button class="go">Invia alla cassa</button><p class="mut">L'operatore gioca la schedina, ti porta il biglietto a ${ui.posto} e incassa.</p>${X}</form>`)},
+ async stampa(b){const r=D.req[b.dataset.v];if(!r)return;if(r.st===0){if(ARC){if(!await run('avanza',{p_id:+b.dataset.v,p_stato:1}))return}else step({id:b.dataset.v},1)}stampa(r)},
+ auto(){auto=!auto;try{localStorage.b4pStampa=auto?'1':'0'}catch{}draw();if(auto)autoStampa()},
  st(b){const r={...D.req[b.dataset.v],id:b.dataset.v},s=+b.dataset.k;step(r,s);if(r.mac&&s===2)put('mac',r.mac,{st:'occupata'});if(r.mac&&s===3&&mac(r.mac).by===r.from)r.mac===r.from?put('mac',r.mac,{st:'occupata'}):free(r.mac)},
  stop(){put('mac','_stop',stopped()?null:{st:'on'});toast(stopped()?'Gioco sospeso su tutti i tablet':'Gioco riattivato')},
  sound(){sound=!sound;beep();draw()},
@@ -264,12 +277,12 @@ const act={
  close(){dlg.close()},yes(){dlg.close();onYes?.();onYes=null}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act[b.dataset.a]?.(b)});
 document.addEventListener('change',e=>{const k=e.target.dataset?.s;if(k){ui[k]=e.target.value;ui.cart={};setPicks({});keep();e.target.blur();draw()}});
-document.addEventListener('submit',e=>{e.preventDefault();if(e.target.dataset.f)return forms[e.target.dataset.f](new FormData(e.target),e.target);if(e.target.id==='att')return attiva();const c=$('#code');if(!c.value.trim()){c.focus();return toast('Scrivi il codice, oppure scegli "fatela voi"')}sendBet(c.value.trim())});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.dataset.f)return forms[e.target.dataset.f](new FormData(e.target),e.target);if(e.target.id==='att')return attiva();const c=$('#code'),v=c.value.replace(/\s+/g,'');if(!/^[A-Za-z0-9-]{4,20}$/.test(v)){c.focus();return toast('Scrivi il codice che ti ha dato Lottomatica, solo lettere e numeri')}sendBet(v)});
 addEventListener('hashchange',()=>{draw();scrollTo(0,0)});let rw=innerWidth;addEventListener('resize',()=>{if(rw!==innerWidth){rw=innerWidth;draw()}});
 addEventListener('storage',e=>{if(e.key===LK&&!db){loadL();arrived();draw()}});
 setInterval(draw,20000);
 /* ---- archivio comune: ogni azione passa da una funzione sala_*, che controlla ruolo, posto, prezzi e orari ---- */
-let dev=null,vista=null,busy=null,wait=false,miss=0,keyBar='',keyBet='',lastBeep=0;
+let dev=null,vista=null,busy=null,wait=false,miss=0,keyBar='',keyBet=null,lastBeep=0;
 const forms={};
 const saveDev=d=>{dev=d;vista=null;if(d)ui.posto=d.posto;try{d?localStorage.b4pSala=JSON.stringify(d):localStorage.removeItem('b4pSala')}catch{}};
 async function rpc(fn,a={}){let r;
@@ -288,7 +301,7 @@ function apply(s){const off=Date.now()-s.ora,t=x=>x==null?undefined:x+off;D.lost
 function sync(){if(!dev)return Promise.resolve();return busy??=(async()=>{const was=D.lost;let ch=true;
  try{ch=apply(await rpc('stato',{p_vista:vista}))}catch{if(++miss>1)D.lost=true}
  finally{busy=null}
- if(dev?.ruolo==='centrale'){arrived();if(sound&&Date.now()-lastBeep>30000&&reqs().some(r=>r.st===0)){lastBeep=Date.now();beep()}}
+ if(dev?.ruolo==='centrale'){arrived();if(sound&&Date.now()-lastBeep>30000&&reqs().some(r=>r.st===0)){lastBeep=Date.now();beep()}setTimeout(autoStampa)}
  if(ch||was!==D.lost)draw()})()}
 /* un tocco alla volta; se la rete cade l'invio si ripete con la stessa chiave e non si raddoppia */
 async function run(fn,a,ok){if(wait)return false;wait=true;
@@ -296,7 +309,9 @@ async function run(fn,a,ok){if(wait)return false;wait=true;
  catch(e){toast(e.net?'Non inviato: controlla la connessione e riprova':e.message);await busy;sync();return false}
  finally{wait=false}}
 const manda=(tipo,dati,ok,k)=>run('invia',{p_chiave:k||crypto.randomUUID(),p_tipo:tipo,p_dati:dati},ok);
-async function mandaBet(code){keyBet||=crypto.randomUUID();if(await manda('bet',{picks:pk().map(({t,m,s,q})=>({t,m,s,q})),stake:ui.stake,code},'Inviata in cassa: te la portiamo a '+ui.posto,keyBet)){keyBet='';setPicks({});dlg.close();draw()}}
+async function mandaBet(code){const d=betDati(code),k=JSON.stringify(d);if(keyBet?.k!==k)keyBet={k,id:crypto.randomUUID()};if(await manda('bet',d,'Codice inviato in cassa: ti portiamo il biglietto a '+ui.posto,keyBet.id)){keyBet=null;setPicks({});dlg.close();draw()}}
+/* prima si segna stampata, poi si stampa: due centrali non fanno due scontrini */
+async function autoStampa(){if(!auto||wait||D.lost)return;const r=reqs().filter(r=>r.type==='bet'&&r.st===0).pop();if(r&&await run('avanza',{p_id:+r.id,p_stato:1})){stampa(r);setTimeout(autoStampa,500)}}
 async function attiva(){const c=$('#attc').value.trim();if(!c)return toast('Scrivi il codice');
  try{saveDev(await rpc('attiva',{p_codice:c}));$('#attc').blur();$('#att').remove();await sync();draw()}catch(e){toast(e.net?'Nessun collegamento: controlla il Wi-Fi':e.message)}}
 /* codici scritti a mano: "S01-S16, S20" */
